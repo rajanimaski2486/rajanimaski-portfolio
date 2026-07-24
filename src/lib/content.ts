@@ -26,13 +26,12 @@ export const rolePrior: { title: string; detail: string }[] = [
   { title: "Professional Services Consulting Engineer", detail: "Redis, NY · 2 yrs" },
   { title: "Senior Search Consultant", detail: "Lucidworks, NY · 2.5 yrs" },
   { title: "Search Consultant, Remote", detail: "Lucidworks, SF · 2 yrs" },
-  { title: "Supervised Research, Large Scale Retrieval", detail: "SF State University · 1 yr" },
   { title: "Software Engineer", detail: "India · 6 yrs" },
 ];
 
 // Positioning statement under the headline.
 export const positioning =
-  "17+ years spanning the evolution from classical IR and relevance engineering to modern AI-driven discovery.";
+  "17+ years spanning the evolution from classical IR and relevance engineering to modern AI driven agentic search & discovery.";
 
 // Mono, bordered chips (spec order).
 export const skillChips = [
