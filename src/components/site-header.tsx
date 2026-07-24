@@ -25,7 +25,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
       >
         <ShieldCheck className="h-3.5 w-3.5" />
-        agent trust
+        trusted agent
       </Link>
       <span className="text-tertiary">·</span>
       <a

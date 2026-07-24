@@ -121,7 +121,7 @@ export default function EvaluationPage() {
     return (
       <PageFrame
         eyebrow="EVALUATION"
-        title="Why trust Rajani's agent?"
+        title="Why trust Rajani's AI Assistant?"
         intro="The evaluation harness has not been run yet."
       >
         <div className="rounded-md border bg-surface p-6">
@@ -150,7 +150,7 @@ export default function EvaluationPage() {
   return (
     <PageFrame
       eyebrow="EVALUATION"
-      title="Why trust Rajani's agent?"
+      title="Why trust Rajani's AI Assistant?"
     >
       <p className="text-[13.5px] leading-relaxed text-secondary">
         This page shows how the AI Agent was evaluated. It checks each step

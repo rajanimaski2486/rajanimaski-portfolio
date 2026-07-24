@@ -75,7 +75,7 @@ export const currentWork: CurrentWork[] = [
 export const navOut = [
   { label: "projects", href: "/projects" },
   { label: "talks", href: "/talks" },
-  { label: "agent trust", href: "/evaluation" },
+  { label: "trusted agent", href: "/evaluation" },
   { label: "interests", href: "/about" },
 ];
 
