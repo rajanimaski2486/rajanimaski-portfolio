@@ -153,17 +153,17 @@ export default function EvaluationPage() {
       title="Why trust Rajani's agent?"
     >
       <p className="text-[13.5px] leading-relaxed text-secondary">
-        This page reports trajectory evaluation results for the AI assistant
-        on this site. Instead of only checking the final answer, trajectory
-        evaluation scores every decision the agent makes along the way: which
-        tools it selects, what documents it retrieves, and whether the answer
-        stays faithful to those sources.
+        This page shows how the AI Agent was evaluated. It checks each step
+        the agent took, including the tools it used, the information it found
+        about Rajani in her portfolio, and whether its final answer stayed
+        true to that information. The agent uses{" "}
+        <span className="text-primary">{report.model}</span> for reasoning.
       </p>
 
       {/* ── Headline: pass@1 vs pass@k ── */}
       <section className="mt-8 grid grid-cols-2 gap-3">
         <div className="rounded-md border bg-surface px-4 py-3">
-          <p className="font-meta text-[10px] uppercase tracking-[0.2em] text-tertiary">
+          <p className="font-meta text-[10px] uppercase tracking-[0.2em] text-primary">
             pass@1
           </p>
           <p className="mt-1 text-[20px] leading-none text-accent">
@@ -174,7 +174,7 @@ export default function EvaluationPage() {
           </p>
         </div>
         <div className="rounded-md border bg-surface px-4 py-3">
-          <p className="font-meta text-[10px] uppercase tracking-[0.2em] text-tertiary">
+          <p className="font-meta text-[10px] uppercase tracking-[0.2em] text-primary">
             pass@{report.k}
           </p>
           <p className="mt-1 text-[20px] leading-none text-accent">
