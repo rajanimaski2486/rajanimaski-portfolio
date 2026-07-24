@@ -1,4 +1,4 @@
-# Evaluation Harness
+# AI Agents Evaluation Harness
 
 Trajectory-based evaluation for the portfolio RAG agent. Each query is run **k** times against the live agent; a run passes only when every gate metric scores 1.0. The gap between pass@1 and pass@k exposes nondeterminism.
 
