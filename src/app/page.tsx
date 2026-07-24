@@ -47,12 +47,12 @@ export default function Home() {
 
       {/* Calm scroll below the fold. */}
       <div className="mx-auto max-w-content space-y-10 px-6 pb-20 pt-4">
-        {/* Inline chat invite — hooked to the current work below. */}
+        <CurrentWork />
+
+        {/* Inline chat invite — hooked to the current work above. */}
         <InlineInvite prompt="What are you working on right now?">
           Ask about my <span className="text-accent">current work</span>
         </InlineInvite>
-
-        <CurrentWork />
 
         {/* Nav out + footer */}
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t pt-6 font-meta text-[12px]">
