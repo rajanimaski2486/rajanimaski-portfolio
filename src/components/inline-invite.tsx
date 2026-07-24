@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { MessageCircle, Mic, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { openChat } from "@/lib/chat-bus";
 
@@ -17,16 +17,25 @@ export function InlineInvite({
   prompt?: string; // optional question to preload when chat is wired
 }) {
   return (
-    <button
-      type="button"
-      onClick={() => openChat(prompt)}
-      className="group inline-flex max-w-full items-center gap-2 rounded-full border border-accent/40 bg-accent-tint px-3.5 py-2 text-left transition-colors hover:border-accent/70"
-    >
-      <MessageCircle className="h-4 w-4 shrink-0 text-accent" />
-      <span className="truncate text-[12.5px] leading-none text-secondary">
-        {children}
-      </span>
-      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
-    </button>
+    <div className="inline-flex items-center gap-2">
+      <a
+        href="/evaluation"
+        title="How this agent is evaluated"
+        className="flex items-center justify-center rounded-full border border-accent/40 bg-accent-tint p-2 transition-colors hover:border-accent/70"
+      >
+        <ShieldCheck className="h-4 w-4 text-accent" />
+      </a>
+      <button
+        type="button"
+        onClick={() => openChat(prompt)}
+        className="group inline-flex max-w-full items-center gap-2 rounded-full border border-accent/40 bg-accent-tint px-3.5 py-2 text-left transition-colors hover:border-accent/70"
+      >
+        <MessageCircle className="h-4 w-4 shrink-0 text-accent" />
+        <span className="truncate text-[12.5px] leading-none text-secondary">
+          {children}
+        </span>
+        <Mic className="h-4 w-4 shrink-0 text-accent" />
+      </button>
+    </div>
   );
 }

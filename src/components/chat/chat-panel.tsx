@@ -255,33 +255,14 @@ export function ChatPanel({
             RAG with tool routing, grounded in a small corpus
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          {supportsVoice && (
-            <button
-              type="button"
-              onClick={toggleVoice}
-              aria-pressed={voiceMode}
-              aria-label={voiceMode ? "Turn off voice mode" : "Turn on voice mode"}
-              className={cn(
-                "flex h-7 w-7 items-center justify-center rounded-full border transition-colors",
-                voiceMode
-                  ? "border-accent/60 text-accent"
-                  : "text-secondary hover:border-hover",
-                listening && "animate-pulse"
-              )}
-            >
-              <Mic className="h-3.5 w-3.5" />
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close chat"
-            className="text-secondary transition-colors hover:text-primary"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close chat"
+          className="text-secondary transition-colors hover:text-primary"
+        >
+          <X className="h-4 w-4" />
+        </button>
       </div>
 
       {/* Messages */}
@@ -334,11 +315,28 @@ export function ChatPanel({
           placeholder="Ask about current work, projects, talks or interests"
           className="flex-1 rounded-md border bg-surface px-3 py-2 text-[13px] text-primary outline-none placeholder:text-tertiary focus:border-hover"
         />
+        {supportsVoice && (
+          <button
+            type="button"
+            onClick={toggleVoice}
+            aria-pressed={voiceMode}
+            aria-label={voiceMode ? "Turn off voice mode" : "Turn on voice mode"}
+            className={cn(
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors",
+              voiceMode
+                ? "border-accent/60 text-accent"
+                : "border-accent/30 text-secondary hover:border-accent/50 hover:text-accent",
+              listening && "animate-pulse"
+            )}
+          >
+            <Mic className="h-4 w-4" />
+          </button>
+        )}
         <button
           type="submit"
           disabled={busy || !input.trim()}
           aria-label="Send"
-          className="flex h-9 w-9 items-center justify-center rounded-md border border-accent/50 text-accent transition-colors hover:bg-accent/10 disabled:opacity-40"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-accent/50 text-accent transition-colors hover:bg-accent/10 disabled:opacity-40"
         >
           <ArrowUp className="h-4 w-4" />
         </button>
