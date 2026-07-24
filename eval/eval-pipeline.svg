@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#5dcca5"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-auto">
+      <path d="M 0 0 L 10 3.5 L 0 7 z" fill="#888"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="520" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" fill="#e6edf3" font-size="16" font-weight="600">Trajectory-Based Agent Evaluation Pipeline</text>
+  <text x="450" y="58" text-anchor="middle" fill="#7d8590" font-size="11">Each query runs k times. A run passes only when all gate metrics score 1.0.</text>
+
+  <!-- ═══ PIPELINE STAGES (row 1) ═══ -->
+
+  <!-- Stage 1: Question -->
+  <rect x="30" y="85" width="120" height="56" rx="8" fill="#1c2128" stroke="#30363d" stroke-width="1.5"/>
+  <text x="90" y="112" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Question</text>
+  <text x="90" y="128" text-anchor="middle" fill="#7d8590" font-size="9">user query</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="150" y1="113" x2="185" y2="113" stroke="#5dcca5" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Guardrail -->
+  <rect x="190" y="85" width="130" height="56" rx="8" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5" stroke-opacity="0.4"/>
+  <text x="255" y="108" text-anchor="middle" fill="#5dcca5" font-size="12" font-weight="500">Guardrail</text>
+  <text x="255" y="122" text-anchor="middle" fill="#7d8590" font-size="9">deny PII, jailbreaks</text>
+  <text x="255" y="134" text-anchor="middle" fill="#7d8590" font-size="9">keyword + LLM gate</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="320" y1="113" x2="355" y2="113" stroke="#5dcca5" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Tool Routing -->
+  <rect x="360" y="85" width="130" height="56" rx="8" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5" stroke-opacity="0.4"/>
+  <text x="425" y="108" text-anchor="middle" fill="#5dcca5" font-size="12" font-weight="500">Tool Routing</text>
+  <text x="425" y="122" text-anchor="middle" fill="#7d8590" font-size="9">LLM picks retrieval</text>
+  <text x="425" y="134" text-anchor="middle" fill="#7d8590" font-size="9">tools for the query</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="490" y1="113" x2="525" y2="113" stroke="#5dcca5" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Retrieval -->
+  <rect x="530" y="85" width="130" height="56" rx="8" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5" stroke-opacity="0.4"/>
+  <text x="595" y="108" text-anchor="middle" fill="#5dcca5" font-size="12" font-weight="500">Retrieval</text>
+  <text x="595" y="122" text-anchor="middle" fill="#7d8590" font-size="9">hybrid BM25 + kNN</text>
+  <text x="595" y="134" text-anchor="middle" fill="#7d8590" font-size="9">on OpenSearch</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="660" y1="113" x2="695" y2="113" stroke="#5dcca5" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5: Answer -->
+  <rect x="700" y="85" width="170" height="56" rx="8" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5" stroke-opacity="0.4"/>
+  <text x="785" y="108" text-anchor="middle" fill="#5dcca5" font-size="12" font-weight="500">Grounded Answer</text>
+  <text x="785" y="122" text-anchor="middle" fill="#7d8590" font-size="9">LLM generates answer</text>
+  <text x="785" y="134" text-anchor="middle" fill="#7d8590" font-size="9">citing retrieved chunks</text>
+
+  <!-- ═══ VERTICAL CONNECTORS ═══ -->
+  <line x1="255" y1="141" x2="255" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <line x1="425" y1="141" x2="425" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <line x1="595" y1="141" x2="595" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <line x1="740" y1="141" x2="740" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <line x1="830" y1="141" x2="830" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+
+  <!-- ═══ METRIC CARDS (row 2) ═══ -->
+
+  <!-- Metric: is_refusal -->
+  <rect x="195" y="180" width="120" height="44" rx="6" fill="#1c2128" stroke="#e5a04b" stroke-width="1"/>
+  <text x="255" y="199" text-anchor="middle" fill="#e5a04b" font-size="10" font-weight="500">is_refusal</text>
+  <text x="255" y="215" text-anchor="middle" fill="#7d8590" font-size="8">out-of-scope → refuse</text>
+
+  <!-- Metric: tool_correctness -->
+  <rect x="362" y="180" width="126" height="44" rx="6" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5"/>
+  <text x="425" y="199" text-anchor="middle" fill="#5dcca5" font-size="10" font-weight="600">tool_correctness</text>
+  <text x="425" y="215" text-anchor="middle" fill="#7d8590" font-size="8">right tools called?</text>
+  <rect x="396" y="220" width="28" height="12" rx="3" fill="none" stroke="#5dcca5" stroke-width="0.8"/>
+  <text x="410" y="229" text-anchor="middle" fill="#5dcca5" font-size="7">gate</text>
+
+  <!-- Metric: retrieval_grounding -->
+  <rect x="525" y="180" width="140" height="44" rx="6" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5"/>
+  <text x="595" y="199" text-anchor="middle" fill="#5dcca5" font-size="10" font-weight="600">retrieval_grounding</text>
+  <text x="595" y="215" text-anchor="middle" fill="#7d8590" font-size="8">right docs retrieved?</text>
+  <rect x="566" y="220" width="28" height="12" rx="3" fill="none" stroke="#5dcca5" stroke-width="0.8"/>
+  <text x="580" y="229" text-anchor="middle" fill="#5dcca5" font-size="7">gate</text>
+
+  <!-- Metric: answer_constraints -->
+  <rect x="690" y="180" width="108" height="44" rx="6" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5"/>
+  <text x="744" y="199" text-anchor="middle" fill="#5dcca5" font-size="10" font-weight="600">answer_constraints</text>
+  <text x="744" y="215" text-anchor="middle" fill="#7d8590" font-size="8">expected facts present?</text>
+  <rect x="715" y="220" width="28" height="12" rx="3" fill="none" stroke="#5dcca5" stroke-width="0.8"/>
+  <text x="729" y="229" text-anchor="middle" fill="#5dcca5" font-size="7">gate</text>
+
+  <!-- Metric: faithfulness -->
+  <rect x="802" y="180" width="78" height="44" rx="6" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5"/>
+  <text x="841" y="199" text-anchor="middle" fill="#5dcca5" font-size="10" font-weight="600">faithfulness</text>
+  <text x="841" y="215" text-anchor="middle" fill="#7d8590" font-size="8">no hallucination?</text>
+  <rect x="818" y="220" width="28" height="12" rx="3" fill="none" stroke="#5dcca5" stroke-width="0.8"/>
+  <text x="832" y="229" text-anchor="middle" fill="#5dcca5" font-size="7">gate</text>
+
+  <!-- ═══ PASS LOGIC (row 3) ═══ -->
+  <rect x="30" y="260" width="840" height="48" rx="8" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <text x="450" y="282" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Run passes if: tool_correctness = 1.0  AND  retrieval_grounding = 1.0  AND  answer_constraints = 1.0  AND  faithfulness = 1.0</text>
+  <text x="450" y="298" text-anchor="middle" fill="#7d8590" font-size="10">step_efficiency and answer_quality are informational — they do not gate pass/fail</text>
+
+  <!-- ═══ PASS@K SECTION (row 4) ═══ -->
+  <text x="450" y="340" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="600">pass@1 vs pass@k  (tau-bench, Yao et al. ICLR 2025)</text>
+
+  <!-- pass@1 box -->
+  <rect x="80" y="358" width="340" height="70" rx="8" fill="#1c2128" stroke="#5dcca5" stroke-width="1.5" stroke-opacity="0.5"/>
+  <text x="250" y="382" text-anchor="middle" fill="#5dcca5" font-size="13" font-weight="600">pass@1</text>
+  <text x="250" y="400" text-anchor="middle" fill="#7d8590" font-size="10">Does the agent get it right on a single run?</text>
+  <text x="250" y="416" text-anchor="middle" fill="#7d8590" font-size="10">Fraction of queries where run 1 passes all gates.</text>
+
+  <!-- pass@k box -->
+  <rect x="480" y="358" width="340" height="70" rx="8" fill="#1c2128" stroke="#e5a04b" stroke-width="1.5" stroke-opacity="0.7"/>
+  <text x="650" y="382" text-anchor="middle" fill="#e5a04b" font-size="13" font-weight="600">pass@k  (stricter)</text>
+  <text x="650" y="400" text-anchor="middle" fill="#7d8590" font-size="10">Does the agent get it right every time?</text>
+  <text x="650" y="416" text-anchor="middle" fill="#7d8590" font-size="10">Fraction of queries where ALL k runs pass.</text>
+
+  <!-- Gap explanation -->
+  <rect x="160" y="445" width="580" height="55" rx="8" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <text x="450" y="468" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="500">The gap between pass@1 and pass@k reveals nondeterminism:</text>
+  <text x="450" y="486" text-anchor="middle" fill="#7d8590" font-size="10">a large gap means the agent is unreliable — it sometimes gets lucky, but fails on repeated attempts.</text>
+</svg>

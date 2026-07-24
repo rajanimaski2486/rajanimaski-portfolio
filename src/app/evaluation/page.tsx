@@ -3,7 +3,7 @@ import path from "path";
 import { PageFrame } from "@/components/page-frame";
 import { InlineInvite } from "@/components/inline-invite";
 
-export const metadata = { title: "Evaluation · Rajani Maski" };
+export const metadata = { title: "Why trust Rajani's AI Assistant? · Rajani Maski" };
 
 type Metrics = Record<string, number | null>;
 
