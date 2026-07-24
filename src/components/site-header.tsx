@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft, FileText, ShieldCheck } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { site } from "@/lib/content";
 
@@ -20,6 +20,14 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           <span className="text-tertiary">·</span>
         </>
       ) : null}
+      <Link
+        href="/evaluation"
+        className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
+      >
+        <ShieldCheck className="h-3.5 w-3.5" />
+        agent trust
+      </Link>
+      <span className="text-tertiary">·</span>
       <a
         href={site.github}
         target="_blank"

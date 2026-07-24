@@ -37,10 +37,16 @@ export default function Home() {
                 {roleNow.focus}
                 <span className="text-tertiary"> · {roleNow.tenure}</span>
               </p>
-              {/* Prior background — one subtle mono line */}
-              <p className="mt-1.5 font-meta text-[13px] leading-relaxed text-tertiary">
-                prior · {rolePrior}
-              </p>
+              {/* Prior background */}
+              <div className="mt-2 space-y-0.5 font-meta text-[12px] leading-snug text-tertiary">
+                <p className="text-secondary">Prior</p>
+                {rolePrior.map((r) => (
+                  <p key={r.title}>
+                    {r.title}
+                    <span className="text-tertiary"> · {r.detail}</span>
+                  </p>
+                ))}
+              </div>
 
               {/* Positioning — smaller supporting text */}
               <p className="mt-4 max-w-[440px] text-[12.5px] leading-relaxed text-secondary">

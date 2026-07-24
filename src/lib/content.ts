@@ -8,7 +8,7 @@
 
 export const site = {
   name: "Rajani Maski",
-  role: "Staff / Principal AI engineer",
+  role: "Staff Software Engineer, Agentic AI",
   location: "NYC",
   email: "rajani.maski@gmail.com",
   github: "https://github.com/rajanim",
@@ -19,11 +19,16 @@ export const site = {
 // Current role + prior background (mono lines under the headline).
 export const roleNow = {
   employer: "Shutterstock",
-  focus: "Multimodal Generative Discovery",
+  focus: "Retrieval and Ranking",
   tenure: "4 yrs",
 };
-export const rolePrior =
-  "Professional Services Consulting Engineer, Customer Facing · 6 yrs · Software Engineering · 7 yrs";
+export const rolePrior: { title: string; detail: string }[] = [
+  { title: "Professional Services Consulting Engineer", detail: "Redis, NY · 2 yrs" },
+  { title: "Senior Search Consultant", detail: "Lucidworks, NY · 2.5 yrs" },
+  { title: "Search Consultant, Remote", detail: "Lucidworks, SF · 2 yrs" },
+  { title: "Supervised Research, Large Scale Retrieval", detail: "SF State University · 1 yr" },
+  { title: "Software Engineer", detail: "India · 6 yrs" },
+];
 
 // Positioning statement under the headline.
 export const positioning =

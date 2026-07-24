@@ -16,7 +16,7 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Rajani Maski · Staff / Principal AI engineer",
+  title: "Rajani Maski · Staff Software Engineer, Agentic AI",
   description:
     "17+ years from classical IR to modern AI: model training, relevance ranking, learning-to-rank, retrieval at 2000+ RPS, and agentic + multimodal systems.",
 };
