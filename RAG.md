@@ -36,6 +36,73 @@ The endpoint streams **Server-Sent Events**: `tools`, `citations`, `token`,
 `refusal`, `done` (and `error`). The chosen tool(s) are surfaced so the routing
 is visible (the chat UI renders them as `→ search_projects`).
 
+## Guardrails
+
+Guardrails are **hand-rolled, framework-free** — no NeMo Guardrails, no
+Guardrails-AI, no LlamaGuard. The building blocks are plain regex/string
+matching plus the OpenAI SDK for the one classifier call. They run as
+defense-in-depth: cheap deterministic checks first, an LLM classifier only when
+needed, and a retrieval-confidence gate as the authoritative backstop.
+
+```
+input ─► [1] scope gate ──► [2] confidence gate ──► [3] grounding ─► answer
+         (before retrieve)   (after retrieve)        (generation)
+```
+
+### 1. Input scope gate — `guardrail.isInScope()`
+
+Decides whether a question is even about Rajani, before any retrieval runs.
+Three stages, cheapest first, short-circuiting:
+
+- **Keyword fast-path** (`keywordInScope`) — a `KEYWORDS` set built at load time
+  from the corpus (project names, slugs, tags, skill chips) plus a few fixed
+  themes. If the question contains any keyword it is in scope, with **no model
+  call**. Deterministic.
+- **Skill-probe regex** (`skillProbe`) — a subject regex (`you|your|rajani|she|
+  her`) AND a knowledge-verb regex (`know|used|familiar|experience|built|…`).
+  Catches "do you know GCP" style questions the LLM gate tends to misread as
+  general knowledge. Deterministic.
+- **LLM classifier gate** — only if the above miss. `complete()` with
+  `temperature: 0`, `max_tokens: 4`, and a one-token `IN_SCOPE`/`OUT_OF_SCOPE`
+  prompt. Deliberately **biased toward IN_SCOPE** (verdict is
+  `!verdict.includes("OUT")`) so anything ambiguous falls through to the
+  confidence gate rather than being wrongly refused.
+
+Failing this stage yields the single fixed `REFUSAL` string, no citation.
+
+### 2. Retrieval-confidence gate — in `ragStream()` (`answer.ts`)
+
+The real backstop against hallucination. After merging and cosine-re-scoring the
+retrieved chunks:
+
+- `lowConfidence = top.length === 0 || bestCosine < LOW_CONFIDENCE_THRESHOLD`
+  (threshold `0.28`, from `config.ts`, env-overridable via
+  `LOW_CONFIDENCE_THRESHOLD`).
+- Low confidence returns the **same fixed refusal** — no fabrication to fill a
+  gap.
+- **Exception:** a `skillProbe` question that still retrieved a resume/skills
+  chunk is allowed through, so "do you know Kubernetes?" gets an honest "not
+  listed among her skills" answer instead of a refusal.
+
+### 3. Grounding guardrail — prompt-level (`ANSWER_SYSTEM`)
+
+Enforced at generation time:
+
+- "Answer ONLY from the provided context chunks", cite chunk ids inline
+  (`[reveal-decision-01]`), "Never fabricate numbers or facts", explicit "I do
+  not know" path when the chunks do not support an answer.
+- `temperature: 0` on the answer stream for maximum faithfulness.
+- Only the top chunks are passed as context and emitted as `citations`, bounding
+  what the model may draw on.
+
+| Layer | Mechanism | Library |
+|---|---|---|
+| Scope (keyword) | `includes` over corpus-derived set | none |
+| Scope (skill probe) | two regexes | none |
+| Scope (fallback) | 1-token LLM classifier | OpenAI SDK |
+| Confidence | cosine threshold `0.28` | none |
+| Grounding | system prompt + `temperature: 0` | OpenAI SDK |
+
 ## Files
 
 - `src/app/api/chat/route.ts` — serverless function (SSE).

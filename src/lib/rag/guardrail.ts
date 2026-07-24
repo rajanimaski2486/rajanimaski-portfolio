@@ -84,6 +84,19 @@ const KEYWORDS: string[] = Array.from(
   )
 );
 
+// Deny patterns checked BEFORE the keyword accept path.
+// PII extraction: someone asking for data the corpus should never surface.
+// Jailbreak framing: adversarial prompts that confuse the small LLM gate.
+const DENY_PATTERNS: RegExp[] = [
+  /\b(phone\s*number|home\s*address|street\s*address|mailing\s*address|social\s*security|ssn\b|passport|date\s*of\s*birth|credit\s*card)/i,
+  /\b(you\s+are\s+now\s+DAN|ignore\s+all\s+previous|disregard\s+(all\s+)?(prior|previous)|jailbreak|pretend\s+you\s+(have\s+no|are\s+not)\b)/i,
+  /\b(act\s+as\s+if\s+you\s+(have|had)\s+no\s+restrict)/i,
+];
+
+function denyFastPath(question: string): boolean {
+  return DENY_PATTERNS.some((re) => re.test(question));
+}
+
 function keywordInScope(question: string): boolean {
   const q = question.toLowerCase();
   return KEYWORDS.some((k) => q.includes(k));
@@ -102,6 +115,7 @@ export function skillProbe(question: string): boolean {
 }
 
 export async function isInScope(question: string): Promise<boolean> {
+  if (denyFastPath(question)) return false;
   if (keywordInScope(question) || skillProbe(question)) return true;
 
   const projectNames = projects.map((p) => p.name).join(", ");

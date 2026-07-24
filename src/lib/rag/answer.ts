@@ -17,7 +17,8 @@ export type RagEvent =
   | { type: "tools"; tools: ToolName[] }
   | { type: "citations"; citations: Citation[] }
   | { type: "token"; text: string }
-  | { type: "done"; model: string };
+  | { type: "done"; model: string }
+  | { type: "trace"; [key: string]: unknown };
 
 const ROUTER_SYSTEM =
   "You are the router for a grounded portfolio assistant about Rajani Maski. " +
@@ -71,6 +72,7 @@ export async function* ragStream(question: string): AsyncGenerator<RagEvent> {
 
   // 2. Tool routing — the model picks the retrieval tool(s).
   let chosen: { name: ToolName; args: { query?: string } }[] = [];
+  let routingTokens = { in: 0, out: 0 };
   try {
     const routing = await complete({
       temperature: 0,
@@ -81,6 +83,10 @@ export async function* ragStream(question: string): AsyncGenerator<RagEvent> {
       tools,
       tool_choice: "auto",
     });
+    routingTokens = {
+      in: routing.usage?.prompt_tokens ?? 0,
+      out: routing.usage?.completion_tokens ?? 0,
+    };
     const calls = routing.choices[0]?.message?.tool_calls ?? [];
     chosen = calls
       .filter((c) => c.type === "function" && isToolName(c.function.name))
@@ -94,6 +100,7 @@ export async function* ragStream(question: string): AsyncGenerator<RagEvent> {
         } catch {
           args = { query: question };
         }
+        if (!args.query) args.query = question;
         return { name: fn.name as ToolName, args };
       });
   } catch (err) {
@@ -111,8 +118,22 @@ export async function* ragStream(question: string): AsyncGenerator<RagEvent> {
   const usedTools = Array.from(new Set(chosen.map((c) => c.name)));
   yield { type: "tools", tools: usedTools };
 
+  yield {
+    type: "trace",
+    stage: "routing",
+    calls: chosen.map((c) => ({ name: c.name, args: c.args })),
+  };
+
   // 3. Execute the chosen tools (parallel) and merge results.
-  const results = await Promise.all(chosen.map((c) => runTool(c.name, c.args)));
+  const toolTimings: { name: string; latency_ms: number }[] = [];
+  const results = await Promise.all(
+    chosen.map(async (c) => {
+      const t0 = Date.now();
+      const r = await runTool(c.name, c.args);
+      toolTimings.push({ name: c.name, latency_ms: Date.now() - t0 });
+      return r;
+    })
+  );
   const byId = new Map<string, Retrieved>();
   for (const r of results) {
     for (const ch of r.chunks) {
@@ -139,6 +160,14 @@ export async function* ragStream(question: string): AsyncGenerator<RagEvent> {
     yield { type: "refusal", text: REFUSAL };
     return;
   }
+
+  yield {
+    type: "trace",
+    stage: "retrieval",
+    tool_timings: toolTimings,
+    confidence: bestCosine,
+    retrieved_ids: top.map((c) => c.id),
+  };
 
   // 5. Citations (what the answer is allowed to draw on).
   const citations: Citation[] = top.map((c) => ({
@@ -170,10 +199,20 @@ export async function* ragStream(question: string): AsyncGenerator<RagEvent> {
     ],
   });
 
+  let answerOutTokens = 0;
   for await (const part of stream) {
     const delta = part.choices[0]?.delta?.content;
-    if (delta) yield { type: "token", text: delta };
+    if (delta) {
+      answerOutTokens++;
+      yield { type: "token", text: delta };
+    }
   }
 
+  yield {
+    type: "trace",
+    stage: "tokens",
+    routing: routingTokens,
+    answer_out: answerOutTokens,
+  };
   yield { type: "done", model };
 }

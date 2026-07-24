@@ -166,9 +166,9 @@
     "source_type": "resume",
     "title": "Career summary",
     "section": "bio",
-    "text": "I am a Staff and Principal level AI engineer based in NYC, with more than seventeen years of experience spanning classical information retrieval and modern AI. Most recently I have spent about four years at Shutterstock building multimodal discovery. Before Shutterstock I spent roughly thirteen years total: about six years as a professional services and consulting engineer working directly with customers to deliver search and AI systems, and before that about seven years in software engineering. My path runs from relevance ranking, model training, and learning to rank on production search systems, into agentic and multimodal systems that span retrieval, ranking, and image generation. The through line across every role is the same question: how do you put the right information in front of the model or the person at the right moment. I describe my work as the line between retrieval and intelligence.",
+    "text": "I am a Senior AI Solutions Architect specializing in retrieval, ranking, and agentic search, based in New York, NY. I have 17 years of experience in search, retrieval, and ranking, from early ecommerce and enterprise search consulting to current work on large scale retrieval, ranking, multimodal search, and agentic AI systems. I combine hands on production engineering with direct customer delivery experience, having worked with many enterprise customers on search and Generative AI and RAG applications as a consulting engineer. My master's research focused on large scale retrieval and ranking using distributed systems. I currently build and benchmark retrieval, ranking, and memory architectures for production systems serving 2000+ RPS, and I speak on retrieval, ranking, and agentic search system design. I describe my work as the line between retrieval and intelligence.",
     "url": "",
-    "tags": ["staff", "principal", "NYC", "Shutterstock", "multimodal-generative", "consulting", "customer-facing"]
+    "tags": ["Senior AI Solutions Architect", "NYC", "Shutterstock", "multimodal-generative", "consulting", "customer-facing", "retrieval", "ranking", "agentic-search"]
   },
   {
     "id": "resume-education-01",
@@ -229,9 +229,9 @@
     "source_type": "resume",
     "title": "Core skills and tech stack",
     "section": "skills",
-    "text": "Rajani's core skills span three areas. AI Platform and Applications: RAG pipelines, agentic systems, multimodal AI, vector search, embeddings, prompt engineering, and LLMOps. Platform Engineering and Reliability: distributed systems, cloud native architecture, CI and CD, observability, performance optimization, Kubernetes, Terraform, and AWS. Her programming languages are Python, Java, Scala, and Bash, and she works extensively with OpenSearch. The through line is retrieval and ranking at production scale with strong operational rigor around testing, observability, incident response, and performance.",
+    "text": "Rajani's core skills span six areas. AI, Search and Retrieval: Generative Discovery, Agentic AI Systems, RAG, Semantic Search, Hybrid Retrieval, Multimodal Retrieval. Retrieval and Ranking: Lexical Retrieval, TF-IDF, BM25, Hybrid Ranking, Learning to Rank Models, Bi-Encoder Retrieval, Cross-Encoder Reranking, Ranking Signals, Freshness, Popularity, and Personalization. Evaluation and MLOps: Offline and Online Evaluation, Precision and Recall, Relevance Judgments, Custom Enterprise Business Metrics, KPI Evaluation, LLMOps, MLflow, Model Lifecycle Management. AI and Search Platforms: OpenSearch, Apache Solr, Redis, RediSearch, Lucidworks Fusion, AWS Bedrock, Amazon SageMaker, NVIDIA NIM, NVIDIA NeMo, NeMo Retriever, Triton Inference Server, Vertex AI. Search and Distributed Systems Foundations: Lucene, SolrCloud, Apache Nutch, Apache Mahout, OpenNLP, Apache Spark, MongoDB. Cloud and Infrastructure: AWS, GCP, Kubernetes, Terraform, Distributed Systems, High-Throughput Retrieval Systems. Her programming languages are Python, Java, Scala, and Bash.",
     "url": "",
-    "tags": ["skills", "tech-stack", "languages", "Python", "Java", "Scala", "Kubernetes", "Terraform", "AWS", "RAG", "LLMOps"]
+    "tags": ["skills", "tech-stack", "languages", "Python", "Java", "Scala", "Kubernetes", "Terraform", "AWS", "GCP", "RAG", "LLMOps", "OpenSearch", "Solr", "Redis", "NVIDIA", "Vertex AI", "BM25", "Learning-to-Rank"]
   },
   {
     "id": "resume-nvidia-infra-01",
@@ -322,5 +322,59 @@
     "text": "You can reach Rajani by email at rajani.maski@gmail.com, on GitHub at https://github.com/rajanim, and on LinkedIn at https://www.linkedin.com/in/rajanimaski. The resume PDF linked from the site header is the canonical document.",
     "url": "mailto:rajani.maski@gmail.com",
     "tags": ["contact"]
+  },
+  {
+    "id": "resume-shutterstock-detail-01",
+    "source_type": "resume",
+    "title": "Shutterstock role detail",
+    "section": "experience",
+    "text": "At Shutterstock as Staff Software Engineer, AI from May 2022 to the present, I actively contribute to the Conversational AI search experience, which finds images, videos, and music from a natural language brief. I continuously improve the ranking pipeline to retrieve and re-rank results for best candidate match, applying Learning to Rank, bi-encoders, cross-encoders, and related retrieval research techniques. I architected Generative Discovery infrastructure powering RAG style GenAI applications, combining dense vector retrieval, hybrid search, and metadata grounding at 2000+ RPS across hundreds of nodes. I built multimodal embedding pipelines supporting image plus text semantic search, with MLflow and SageMaker for feature generation and model lifecycle management. I built synthetic and automated asset metadata tagging pipelines for images and video, improving search accuracy and retrieval coverage at scale. I drove a 25 percent latency and cost reduction through retrieval architecture optimization while simultaneously improving relevance metrics. I led the Solr to OpenSearch migration, redesigning the retrieval layer for cloud native scale and enabling ML powered ranking pipelines including Learning to Rank.",
+    "url": "",
+    "tags": ["Shutterstock", "Staff Software Engineer", "Generative Discovery", "ranking", "LTR", "bi-encoder", "cross-encoder", "OpenSearch", "multimodal", "embedding", "MLflow", "SageMaker"]
+  },
+  {
+    "id": "resume-redis-detail-01",
+    "source_type": "resume",
+    "title": "Redis role detail",
+    "section": "experience",
+    "text": "At Redis as Professional Services Consulting Engineer in New York from December 2020 to May 2022, I designed and deployed vector similarity search systems as a senior consulting engineer, advising enterprise customers and translating business discovery needs into production retrieval architectures and reusable reference designs. I delivered projects using RediSearch and RedisGraph for financial banking customers, building knowledge graphs for change data capture of banking transactions.",
+    "url": "",
+    "tags": ["Redis", "consulting", "vector-search", "RediSearch", "RedisGraph", "knowledge-graph", "banking", "enterprise"]
+  },
+  {
+    "id": "resume-lucidworks-ny-detail-01",
+    "source_type": "resume",
+    "title": "Lucidworks New York role detail",
+    "section": "experience",
+    "text": "At Lucidworks as Professional Services Search Consultant in New York from June 2018 to December 2020, I architected enterprise search platforms using Lucidworks Fusion, Solr, and Spark, and implemented collaborative recommendations, personalized search, and signal based boosting with ML based relevance pipelines. I led customer facing relevance engagements end to end, from discovery and signal modeling to Learning to Rank deployment, measurably improving search quality for enterprise clients.",
+    "url": "",
+    "tags": ["Lucidworks", "consulting", "Fusion", "Solr", "Spark", "Learning-to-Rank", "enterprise-search", "personalization"]
+  },
+  {
+    "id": "resume-early-career-01",
+    "source_type": "resume",
+    "title": "Early career roles",
+    "section": "experience",
+    "text": "Before joining Lucidworks in New York, I held several roles spanning search, retrieval, and software engineering. At Glassdoor in San Francisco from June to August 2017, I built test framework APIs for index operations and researched applying multilevel classification and LSTM models to retrieve relevant job titles. At San Francisco State University from September 2016 to May 2017, I conducted supervised research on large scale retrieval for text collections using unsupervised machine learning on Apache Spark and Apache Solr, and also lectured an undergraduate Java programming course. At Lucidworks remote from November 2014 to August 2016, I worked directly with enterprise customers on search relevancy tuning, signal based ranking, and production system health checks, and supported customer migrations from Endeca, GSA, IDOL, and standalone Solr to SolrCloud. At Target.com India from September to November 2014, I tuned ecommerce search relevance through synonym, spell correction, and stemming expansion using Solr. At Happiest Minds Technologies India from April 2013 to September 2014, I built search and retrieval modules integrating a search engine with NoSQL storage and a message queuing system. At Sony India from July 2012 to April 2013, I built product search on Apache Solr including multilingual search, type ahead suggestions, recommendations, and faceted search, plus a web crawler built on Apache Nutch. At PointCross Life Sciences India from November 2009 to July 2012, I set up an early distributed Solr search cluster and built structured and unstructured search over pharmaceutical data sets, including text mining pipelines for extracting protocol content from clinical reports.",
+    "url": "",
+    "tags": ["Glassdoor", "SFSU", "Lucidworks", "Target", "Happiest Minds", "Sony", "PointCross", "early-career", "Solr", "search", "LSTM", "Nutch", "SolrCloud"]
+  },
+  {
+    "id": "resume-speaking-detail-01",
+    "source_type": "resume",
+    "title": "Speaking, hackathons, and publications",
+    "section": "speaking",
+    "text": "Rajani has an active speaking, hackathon, and publication record. In 2026: speaker on Generative Discovery: Intent, Context and Cognition at OpenSearchCon India, speaker on Agentic Search Patterns at the Optimized AI Conference, and built GridWatch for Spark Hack NYC. Earlier: a recorded talk on topic based shard partitioning that searches fewer shards without losing search quality, speaker at the International Lucene/Solr Conference in November 2013, Teaching Associate for a workshop at LuceneRevolution Conference in November 2015, author of a white paper on building an ecommerce search application with Apache Solr, and award recipient at the Sequoia Hackathon.",
+    "url": "",
+    "tags": ["speaking", "OpenSearchCon", "Optimized AI", "GridWatch", "Lucene", "Solr", "hackathon", "Sequoia", "publications", "white-paper", "LuceneRevolution"]
+  },
+  {
+    "id": "eval-methodology-01",
+    "source_type": "projects",
+    "title": "Evaluation harness methodology",
+    "section": "purpose",
+    "text": "The portfolio site includes a trajectory based evaluation harness that scores the AI assistant's decision path, not just its final answer. Instead of only checking whether the answer is correct, trajectory evaluation scores every decision the agent makes along the way: which tools it selects, what documents it retrieves, and whether the answer stays faithful to those sources. The harness implements pass^k, a reliability metric introduced in tau-bench by Yao et al. at ICLR 2025, with verifiable predicate scoring in the style of tau-Rec from arXiv 2606.10156. pass@1 measures whether the agent gets it right on a single run. pass@k requires all k runs to pass the same query, and the gap between pass@1 and pass@k exposes nondeterminism in the agent. A run passes only when all gate metrics score 1.0: tool correctness checks that the agent called the right retrieval tools, retrieval grounding checks that it found the specific documents needed, faithfulness checks that every claim is supported by retrieved chunks, and answer constraints checks that expected facts are present and fabrication is absent. Step efficiency and answer quality are informational metrics that do not gate passing. The golden dataset contains diverse query categories including single tool, multi tool, ambiguous, and out of scope questions. Every number displayed on the evaluation page can be reproduced by running the harness locally with npm run eval. The evaluation code is open source in the eval directory of the portfolio repository.",
+    "url": "https://github.com/rajanim/rajanimaski_portfolio/tree/main/eval",
+    "tags": ["evaluation", "trajectory", "pass-at-k", "tau-bench", "scoring", "harness", "reliability", "gate-metrics", "tool-correctness", "retrieval-grounding", "faithfulness"]
   }
 ]

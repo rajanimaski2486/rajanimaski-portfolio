@@ -40,6 +40,10 @@ next-env.d.ts
 __pycache__/
 *.pyc
 
+# eval harness generated output
+eval/runs/
+eval/report.json
+
 # claude code local machine config
 .claude/settings.local.json
 
