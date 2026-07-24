@@ -5,7 +5,7 @@ import { Portrait } from "@/components/portrait";
 import { CurrentWork } from "@/components/current-work";
 import { InlineInvite } from "@/components/inline-invite";
 import { FeedbackTrigger } from "@/components/chat/feedback-modal";
-import { positioning, navOut, site, roleNow, rolePrior } from "@/lib/content";
+import { positioning, navOut, site, roleNow } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -23,33 +23,18 @@ export default function Home() {
               <h1 className="text-[28px] font-medium leading-tight text-primary">
                 {site.name}
               </h1>
-              {/* Title + location */}
-              <p className="mt-1 text-[16px] leading-snug text-secondary">
+              {/* Title · employer · location · tenure */}
+              <p className="mt-1 text-[15px] leading-snug text-secondary">
                 {site.role}
-                <span className="ml-2 align-baseline font-meta text-[12px] text-tertiary">
-                  {site.location}
-                </span>
-              </p>
-              {/* Current employer */}
-              <p className="mt-2 text-[15px] leading-snug text-secondary">
-                <span className="text-primary">{roleNow.employer}</span>
                 <span className="text-tertiary"> · </span>
-                {roleNow.focus}
+                {roleNow.employer}
+                <span className="text-tertiary"> · </span>
+                {site.location}
                 <span className="text-tertiary"> · {roleNow.tenure}</span>
               </p>
-              {/* Prior background */}
-              <div className="mt-2 space-y-0.5 font-meta text-[12px] leading-snug text-tertiary">
-                <p className="text-secondary">Prior</p>
-                {rolePrior.map((r) => (
-                  <p key={r.title}>
-                    {r.title}
-                    <span className="text-tertiary"> · {r.detail}</span>
-                  </p>
-                ))}
-              </div>
 
-              {/* Positioning — smaller supporting text */}
-              <p className="mt-4 max-w-[440px] text-[12.5px] leading-relaxed text-secondary">
+              {/* Positioning */}
+              <p className="mt-4 max-w-[480px] text-[14.5px] leading-relaxed text-secondary">
                 {positioning}
               </p>
             </div>

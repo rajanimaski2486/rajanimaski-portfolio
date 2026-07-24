@@ -31,7 +31,7 @@ export const rolePrior: { title: string; detail: string }[] = [
 
 // Positioning statement under the headline.
 export const positioning =
-  "17+ years spanning the evolution from classical IR and relevance engineering to modern AI driven agentic search & discovery.";
+  "17+ years spanning the evolution from classical retrieval and relevance engineering to modern AI agentic search & discovery.";
 
 // Mono, bordered chips (spec order).
 export const skillChips = [
