@@ -1,0 +1,10 @@
+# Local credentials and machine-specific configuration must never be uploaded.
+.env*
+!.env.example
+scripts/.env*
+.claude/
+*.tsbuildinfo
+
+# Generated local evaluation output is not part of the application.
+eval/runs/
+eval/report.json

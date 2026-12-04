@@ -1,7 +1,7 @@
 import { complete, streamComplete } from "./llm";
 import { isInScope, skillProbe } from "./guardrail";
 import { tools, runTool, TOOL_NAMES, type ToolName } from "./tools";
-import type { Retrieved } from "./opensearch";
+import type { Retrieved } from "./types";
 import { LOW_CONFIDENCE_THRESHOLD, REFUSAL } from "./config";
 
 export type Citation = {

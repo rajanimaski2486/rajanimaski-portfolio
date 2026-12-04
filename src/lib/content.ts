@@ -13,7 +13,7 @@ export const site = {
   email: "rajani.maski@gmail.com",
   github: "https://github.com/rajanim",
   linkedin: "https://www.linkedin.com/in/rajanimaski/",
-  resume: "/Rajani_Maski_AI_Solutions_Architect.pdf",
+  resume: "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
 };
 
 // Current role + prior background (mono lines under the headline).
@@ -65,7 +65,7 @@ export const currentWork: CurrentWork[] = [
   },
   {
     name: "GridWatch",
-    what: "Anomaly detection and ranking over operational telemetry.",
+    what: "Urban intelligence and dispatch with on-device Nemotron inference, live city data, RAG, and a 26-tool agent.",
     href: "https://youtu.be/zSUSf-1iJh8?si=UUctvKN9bjWkUx8j",
     deployed: true,
   },
@@ -144,15 +144,38 @@ export const projects: Project[] = [
   {
     slug: "gridwatch",
     name: "GridWatch",
-    purpose: "Anomaly detection and ranking over operational telemetry.",
+    purpose: "Urban intelligence and dispatch combining on-device Nemotron inference, live city data, RAG, and a 26-tool agent, built for NVIDIA DGX Spark Hack NYC.",
     status: "active",
     tech: {
-      models: "Learning-to-rank",
-      domain: "Observability",
+      models: "Nemotron",
+      domain: "Urban intelligence, RAG, agentic dispatch",
+      infra: "NVIDIA DGX Spark",
     },
-    tags: ["Ranking", "LLMOps"],
+    tags: ["Agentic", "Retrieval", "LLM"],
     github: "https://github.com/rajanim/GridWatch",
     video: "https://youtu.be/zSUSf-1iJh8",
+  },
+  {
+    slug: "llm-inference-benchmarking",
+    name: "LLM Inference Benchmarking",
+    purpose: "Python benchmarking of NVIDIA-hosted open models for query intent and retrieval routing, comparing structured JSON with tool calling across quality, latency, tokens, and request efficiency.",
+    status: "active",
+    tech: {
+      frameworks: "Python",
+      models: "NVIDIA-hosted open models",
+      domain: "Intent classification, retrieval routing, evaluation",
+    },
+    tags: ["LLM", "LLMOps", "Retrieval"],
+  },
+  {
+    slug: "postshutter-ai",
+    name: "PostShutter AI",
+    purpose: "An event-photo curation pipeline in development for quality scoring, near-duplicate clustering, semantic tagging, and highlight-reel generation.",
+    status: "active",
+    tech: {
+      domain: "Photo curation, multimodal pipelines",
+    },
+    tags: ["Multimodal", "Apps"],
   },
   {
     slug: "selective-search",
@@ -292,7 +315,7 @@ export type Certification = {
 // Named certs plus the DeepLearning.AI body of work. In-progress credentials
 // are marked, not hidden. Full list lives on LinkedIn (certsLink).
 export const certifications: Certification[] = [
-  { name: "AWS GenAI Professional" },
+  { name: "AWS Certified Generative AI Developer: Professional" },
   { name: "40+ DeepLearning.AI courses: Agentic, Voice, Generative AI" },
   { name: "NVIDIA NCP-AAI", status: "in progress" },
   { name: "NVIDIA NCA-AIIO", status: "in progress" },

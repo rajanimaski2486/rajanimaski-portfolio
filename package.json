@@ -4,14 +4,20 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check_index.mjs && next build && node scripts/check_bundle.mjs",
     "start": "next start",
     "lint": "next lint",
     "eval": "python3 -m eval.run_eval",
-    "eval:dry": "python3 -m eval.run_eval --dry-run"
+    "eval:dry": "python3 -m eval.run_eval --dry-run",
+    "model:download": "node scripts/download_model.mjs",
+    "index:corpus": "node scripts/index_corpus.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:chat": "node scripts/smoke_chat.mjs",
+    "check:bundle": "node scripts/check_bundle.mjs",
+    "test:chat:bundle": "node scripts/smoke_chat.mjs --isolated"
   },
   "dependencies": {
-    "@opensearch-project/opensearch": "^3.6.0",
+    "@huggingface/transformers": "3.8.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.22.0",

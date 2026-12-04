@@ -1,5 +1,6 @@
 import type { ChatCompletionTool } from "openai/resources/chat/completions";
-import { hybridSearch, type Retrieved } from "./opensearch";
+import { hybridSearch } from "./retrieval";
+import type { Retrieved } from "./types";
 import { site, projects } from "@/lib/content";
 import type { SourceType } from "./config";
 
@@ -9,7 +10,7 @@ const PROJECT_NAMES = projects.map((p) => p.name).join(", ");
 
 /*
   SDK-native tool routing. The model selects among distinct retrieval tools,
-  each mapped to a targeted OpenSearch query. This earns its place because the
+  each mapped to a source-filtered local query. This earns its place because the
   corpus spans distinct domains. It is RAG with tool routing, NOT a ReAct agent.
 */
 

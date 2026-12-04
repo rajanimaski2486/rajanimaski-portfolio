@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, MessageSquarePlus, X } from "lucide-react";
+import { Mail, MessageSquarePlus, X } from "lucide-react";
 import { openFeedback } from "@/lib/chat-bus";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/content";
 
-// Mirrors the server cap; the server is the source of truth.
+// Keep email drafts concise. Feedback has no server-side storage.
 const MAX_WORDS = 100;
 
 const wordCount = (text: string) => {
   const t = text.trim();
   return t ? t.split(/\s+/).length : 0;
 };
-
-type Status = "idle" | "sending" | "sent" | "error";
 
 // Reusable trigger (chat panel footer and page footer). It only signals via the
 // bus; the modal itself is lifted to the root so its backdrop covers the
@@ -36,8 +35,8 @@ export function FeedbackTrigger({ className }: { className?: string }) {
 }
 
 /*
-  Controlled feedback modal: a single textarea (up to a paragraph) that submits
-  to /api/feedback, which indexes the note into the OpenSearch `feedback` index.
+  Feedback opens a draft in the visitor email app. Only the visitor sends it.
+  No database, server-side delivery, or success claim is involved.
   Rendered at the root so it overlays the whole viewport.
 */
 export function FeedbackModal({
@@ -48,16 +47,13 @@ export function FeedbackModal({
   onClose: () => void;
 }) {
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (open) {
       setMessage("");
-      setStatus("idle");
-      setError("");
-      setTimeout(() => textareaRef.current?.focus(), 50);
+      const timer = setTimeout(() => textareaRef.current?.focus(), 50);
+      return () => clearTimeout(timer);
     }
   }, [open]);
 
@@ -70,29 +66,8 @@ export function FeedbackModal({
   const words = wordCount(message);
   const overLimit = words > MAX_WORDS;
 
-  async function submit() {
-    const note = message.trim();
-    if (!note || overLimit || status === "sending") return;
-    setStatus("sending");
-    setError("");
-    try {
-      const res = await fetch("/api/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: note, path: window.location.pathname }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data?.error ?? "Could not save feedback right now.");
-      }
-      setStatus("sent");
-    } catch (err) {
-      setStatus("error");
-      setError(
-        err instanceof Error ? err.message : "Could not save feedback right now."
-      );
-    }
-  }
+  const canCompose = Boolean(message.trim()) && !overLimit;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Portfolio feedback")}&body=${encodeURIComponent(message.trim())}`;
 
   if (!open) return null;
 
@@ -114,7 +89,7 @@ export function FeedbackModal({
           <div>
             <p className="text-[13px] font-medium text-primary">Share feedback</p>
             <p className="mt-0.5 font-meta text-[10px] text-tertiary">
-              A note about this site or my work. It goes straight to me.
+              Your email app opens with this note. Review and send it there.
             </p>
           </div>
           <button
@@ -127,54 +102,39 @@ export function FeedbackModal({
           </button>
         </div>
 
-        {status === "sent" ? (
-          <div className="mt-6 flex flex-col items-center gap-2 py-4 text-center">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/50 text-accent">
-              <Check className="h-4 w-4" />
-            </span>
-            <p className="text-[13px] text-primary">Thanks for the feedback.</p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-1 font-meta text-[11px] text-tertiary transition-colors hover:text-secondary"
-            >
-              Close
-            </button>
-          </div>
-        ) : (
-          <>
-            <textarea
-              ref={textareaRef}
-              value={message}
-              onChange={(e) => setMessage(e.target.value.slice(0, 2000))}
-              onKeyDown={(e) => {
-                if ((e.metaKey || e.ctrlKey) && e.key === "Enter") submit();
-              }}
-              rows={4}
-              placeholder="What worked, what did not, or what you would want to see."
-              className="mt-4 w-full resize-none rounded-md border bg-surface px-3 py-2 text-[13px] leading-relaxed text-primary outline-none placeholder:text-tertiary focus:border-hover"
-            />
-            <div className="mt-2 flex items-center justify-between">
-              <span className="font-meta text-[10px] text-tertiary">
-                {status === "error" ? (
-                  <span className="text-red-400">{error}</span>
-                ) : (
-                  <span className={overLimit ? "text-red-400" : undefined}>
-                    {words}/{MAX_WORDS} words
-                  </span>
-                )}
-              </span>
-              <button
-                type="button"
-                onClick={submit}
-                disabled={!message.trim() || overLimit || status === "sending"}
-                className="rounded-md border border-accent/50 px-3 py-1.5 text-[12.5px] text-accent transition-colors hover:bg-accent/10 disabled:opacity-40"
-              >
-                {status === "sending" ? "Sending" : "Send"}
-              </button>
-            </div>
-          </>
-        )}
+        <textarea
+          ref={textareaRef}
+          value={message}
+          onChange={(e) => setMessage(e.target.value.slice(0, 2000))}
+          onKeyDown={(e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && canCompose) {
+              window.location.href = mailto;
+            }
+          }}
+          rows={4}
+          aria-label="Feedback message"
+          placeholder="What worked, what did not, or what you would want to see."
+          className="mt-4 w-full resize-none rounded-md border bg-surface px-3 py-2 text-[13px] leading-relaxed text-primary outline-none placeholder:text-tertiary focus:border-hover"
+        />
+        <div className="mt-2 flex items-center justify-between">
+          <span className={cn("font-meta text-[10px] text-tertiary", overLimit && "text-red-400")}>
+            {words}/{MAX_WORDS} words
+          </span>
+          <a
+            href={canCompose ? mailto : undefined}
+            aria-disabled={!canCompose}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md border border-accent/50 px-3 py-1.5 text-[12.5px] text-accent transition-colors hover:bg-accent/10",
+              !canCompose && "pointer-events-none opacity-40"
+            )}
+          >
+            <Mail className="h-3.5 w-3.5" />
+            Open email draft
+          </a>
+        </div>
+        <p className="mt-3 font-meta text-[10px] text-tertiary">
+          You can also email {site.email} directly.
+        </p>
       </div>
     </div>
   );

@@ -85,18 +85,18 @@
     "source_type": "projects",
     "title": "GridWatch",
     "section": "purpose",
-    "text": "GridWatch is anomaly detection and ranking over operational telemetry. Rather than firing an alert for every threshold breach, it ranks anomalies by how unusual and how actionable they are, so an on call engineer sees the few signals that matter first. It treats alerting as a ranking problem, which is a direct application of learning to rank to observability.",
-    "url": "https://github.com/rajanim/GridWatch",
-    "tags": ["learning-to-rank", "observability"]
+    "text": "GridWatch was built for NVIDIA DGX Spark Hack NYC. It is an urban-intelligence and dispatch platform combining on-device Nemotron inference, live city data, RAG, and a 26-tool agent.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["GridWatch", "Nemotron", "DGX Spark", "26-tool agent", "urban intelligence", "dispatch", "RAG"]
   },
   {
     "id": "gridwatch-decision-01",
     "source_type": "projects",
     "title": "GridWatch",
-    "section": "decision",
-    "text": "The hardest decision on GridWatch was how aggressively to suppress alerts. Suppress too much and you hide a real incident, suppress too little and you recreate the noise the tool was meant to fix. I chose to rank rather than filter: nothing is hidden, but the ordering pushes low value alerts down. That preserves recall while still giving the operator a clean top of list, and it makes the suppression auditable because every alert is still present and explainable by its rank.",
-    "url": "https://github.com/rajanim/GridWatch",
-    "tags": ["ranking", "architecture"]
+    "section": "architecture",
+    "text": "GridWatch combines on-device Nemotron inference with live city data, retrieval augmented generation, and a 26-tool agent for urban intelligence and dispatch. It was built for NVIDIA DGX Spark Hack NYC. The current resume describes these components but does not specify an alert suppression or anomaly ranking decision.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["GridWatch", "architecture", "on-device", "Nemotron", "DGX Spark"]
   },
   {
     "id": "openclaw-purpose-01",
@@ -157,7 +157,7 @@
     "source_type": "projects",
     "title": "Generative Discovery retrieval at 2000+ RPS",
     "section": "result",
-    "text": "The 2000+ RPS retrieval system is the Generative Discovery infrastructure I architect in my current role as Staff Software Engineer, AI at Shutterstock. It powers RAG style generative AI applications by combining dense vector retrieval, hybrid search, and metadata grounding at more than 2000 requests per second across hundreds of nodes. Building it meant leading the Solr to OpenSearch migration that redesigned the retrieval layer for cloud native scale and enabled ML powered ranking pipelines, and continuously improving the ranking pipeline that retrieves and reranks the best candidates using learning to rank, bi encoders, and cross encoders. Retrieval architecture optimization drove a 25 percent latency and cost reduction while relevance metrics improved, decoupling scale from quality tradeoffs. Retrieval quality is held accountable by offline and online evaluation frameworks built on precision and recall, relevance judgments, and human in the loop feedback.",
+    "text": "Rajani architected and optimized Shutterstock's production retrieval platform serving 2000+ RPS across images, video, and music. She reduced latency and infrastructure cost by 25 percent while improving relevance at scale. She drives retrieval and ranking improvements through Learning to Rank, semantic matching, AI powered reranking, and production relevance signals. She led the Solr to OpenSearch migration for the production search platform, enabling cloud native scaling and ML powered ranking across more than 400 million assets; that migration became the foundation for downstream retrieval and ranking work.",
     "url": "",
     "tags": ["2000 RPS", "Shutterstock", "Generative Discovery", "hybrid-search", "vector-retrieval", "OpenSearch", "learning-to-rank"]
   },
@@ -166,17 +166,17 @@
     "source_type": "resume",
     "title": "Career summary",
     "section": "bio",
-    "text": "I am a Senior AI Solutions Architect specializing in retrieval, ranking, and agentic search, based in New York, NY. I have 17 years of experience in search, retrieval, and ranking, from early ecommerce and enterprise search consulting to current work on large scale retrieval, ranking, multimodal search, and agentic AI systems. I combine hands on production engineering with direct customer delivery experience, having worked with many enterprise customers on search and Generative AI and RAG applications as a consulting engineer. My master's research focused on large scale retrieval and ranking using distributed systems. I currently build and benchmark retrieval, ranking, and memory architectures for production systems serving 2000+ RPS, and I speak on retrieval, ranking, and agentic search system design. I describe my work as the line between retrieval and intelligence.",
-    "url": "",
-    "tags": ["Senior AI Solutions Architect", "NYC", "Shutterstock", "multimodal-generative", "consulting", "customer-facing", "retrieval", "ranking", "agentic-search"]
+    "text": "Rajani's resume headline is Principal AI Architect, Multimodal Retrieval and Agentic Discovery. She is an AI/ML engineer and architect with 17 years across retrieval, ranking, distributed ML, and enterprise customer delivery, based in New York, NY. She combines hands on production engineering with architectural leadership in LLM powered, agentic, and multimodal discovery. Her current employer title is Staff Engineer, AI at Shutterstock, where she has worked since May 2022. Previously she delivered enterprise retrieval architectures as a consulting engineer at Redis and Lucidworks.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["NYC", "Shutterstock", "multimodal-generative", "consulting", "customer-facing", "retrieval", "ranking", "agentic-search", "Principal AI Architect"]
   },
   {
     "id": "resume-education-01",
     "source_type": "resume",
     "title": "Education",
     "section": "education",
-    "text": "I hold a Master of Science in Computer Science from San Francisco State University and a Bachelor of Engineering from Visvesvaraya Technological University. The graduate work in computer science is where my information retrieval and search foundations were formed, and it connects directly to the relevance ranking and retrieval systems that run through my career.",
-    "url": "",
+    "text": "Rajani holds an M.S. in Computer Science from San Francisco State University, USA, completed in 2018, and a B.E. in Engineering from Visvesvaraya Technological University, India, completed in 2009. Her graduate research from September 2016 to May 2017 studied large scale retrieval using unsupervised ML, Spark, and Solr, and she lectured undergraduate Java.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
     "tags": ["education", "school", "degree", "university", "computer-science", "San Francisco State University", "Visvesvaraya Technological University"]
   },
   {
@@ -193,8 +193,8 @@
     "source_type": "resume",
     "title": "Agentic and multimodal systems",
     "section": "role",
-    "text": "My current work at Shutterstock, over the past four years, is building multimodal discovery and agentic systems: retrieval augmented generation with real tool routing, multimodal search over images and video, and image generation pipelines. The centerpiece is Generative Discovery infrastructure combining dense vector retrieval, hybrid search, and metadata grounding at more than 2000 requests per second across hundreds of nodes. I keep these systems framework free, using the model SDK tool API directly rather than an orchestration framework, and I keep evaluation hand rolled and reusable. The classical IR background and my years of customer facing consulting are the advantage here, because grounding, relevance, and understanding what a user actually needs are exactly the problems that decide whether one of these systems is trustworthy.",
-    "url": "",
+    "text": "At Shutterstock since May 2022, Rajani architects conversational AI and multimodal discovery from creative briefs using a LangGraph multi-agent workflow to interpret intent and coordinate retrieval across modalities. She designed an agent evaluation and governance harness for tool correctness, retrieval grounding, step efficiency, token usage, budget adherence, and regression testing. She works on multilingual search-intent embeddings, neural reranking, and multimodal classification, tagging, and synthetic metadata pipelines. This employer workflow uses LangGraph; the portfolio assistant itself uses direct SDK tool routing and local retrieval.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
     "tags": ["agentic", "multimodal", "generative", "RAG", "Shutterstock"]
   },
   {
@@ -211,16 +211,16 @@
     "source_type": "resume",
     "title": "Current title and employer",
     "section": "role",
-    "text": "Rajani's current title is Staff Software Engineer, AI at Shutterstock in New York, a role she has held since May 2022. She positions herself as a Staff and Principal level AI engineer focused on enterprise scale Generative AI platforms and applications. Her current focus is architecting and operating the Generative Discovery infrastructure that powers RAG style generative AI applications in production, combining dense vector retrieval, hybrid search, and metadata grounding at more than 2000 requests per second across hundreds of nodes.",
-    "url": "",
-    "tags": ["current-title", "Staff Software Engineer", "Shutterstock", "current-role", "job-title", "employer"]
+    "text": "Rajani's current employer title is Staff Engineer, AI in Product Engineering at Shutterstock, from May 2022 to the present, based in New York. Her professional resume headline is Principal AI Architect, Multimodal Retrieval and Agentic Discovery; that positioning is distinct from her employer title. Her current work includes a production retrieval platform serving 2000+ RPS across images, video, and music, conversational AI using LangGraph multi-agent workflows, multilingual search-intent embeddings, GPU accelerated reranking, and agent evaluation and governance.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["current-title", "Staff Engineer", "Shutterstock", "current-role", "job-title", "employer"]
   },
   {
     "id": "resume-employment-history-01",
     "source_type": "resume",
     "title": "Employment history and companies",
     "section": "experience",
-    "text": "Rajani's employment history, most recent first: Staff Software Engineer, AI at Shutterstock in New York from May 2022 to the present, architecting Generative Discovery retrieval at more than 2000 requests per second and leading the Solr to OpenSearch migration. Professional Services Consulting Engineer at Redis in New York from December 2020 to May 2022, designing and deploying vector similarity search systems and knowledge graphs for banking customers. Senior Search Consultant at Lucidworks in New York from June 2018 to December 2020, architecting enterprise search on Fusion, Solr, and Spark with learning to rank. From 2009 to 2017 she held progressive software engineering and search roles across India and the USA, including Search Consultant at Lucidworks India, Senior Software Engineer at Target.com India, Senior Java Programmer at Happiest Minds, Search Consultant at Sony India, Software Engineer at PointCross Life Sciences, and Search Intern at Glassdoor USA. In total this is more than seventeen years of experience.",
+    "text": "Rajani's employment history, most recent first: Staff Engineer, AI at Shutterstock in New York from May 2022 to the present, architecting Generative Discovery retrieval at more than 2000 requests per second and leading the Solr to OpenSearch migration. Professional Services Consulting Engineer at Redis in New York from December 2020 to May 2022, designing and deploying vector similarity search systems and knowledge graphs for banking customers. Senior Search Consultant at Lucidworks in New York from June 2018 to December 2020, architecting enterprise search on Fusion, Solr, and Spark with learning to rank. From 2009 to 2017 she held progressive software engineering and search roles across India and the USA, including Search Consultant at Lucidworks India, Senior Software Engineer at Target.com India, Senior Java Programmer at Happiest Minds, Search Consultant at Sony India, Software Engineer at PointCross Life Sciences, and Search Intern at Glassdoor USA. In total this is more than seventeen years of experience.",
     "url": "",
     "tags": ["employment-history", "companies", "Shutterstock", "Redis", "Lucidworks", "Target", "Happiest Minds", "Sony", "PointCross", "Glassdoor", "work-history", "prior-roles"]
   },
@@ -229,18 +229,18 @@
     "source_type": "resume",
     "title": "Core skills and tech stack",
     "section": "skills",
-    "text": "Rajani's core skills span six areas. AI, Search and Retrieval: Generative Discovery, Agentic AI Systems, RAG, Semantic Search, Hybrid Retrieval, Multimodal Retrieval. Retrieval and Ranking: Lexical Retrieval, TF-IDF, BM25, Hybrid Ranking, Learning to Rank Models, Bi-Encoder Retrieval, Cross-Encoder Reranking, Ranking Signals, Freshness, Popularity, and Personalization. Evaluation and MLOps: Offline and Online Evaluation, Precision and Recall, Relevance Judgments, Custom Enterprise Business Metrics, KPI Evaluation, LLMOps, MLflow, Model Lifecycle Management. AI and Search Platforms: OpenSearch, Apache Solr, Redis, RediSearch, Lucidworks Fusion, AWS Bedrock, Amazon SageMaker, NVIDIA NIM, NVIDIA NeMo, NeMo Retriever, Triton Inference Server, Vertex AI. Search and Distributed Systems Foundations: Lucene, SolrCloud, Apache Nutch, Apache Mahout, OpenNLP, Apache Spark, MongoDB. Cloud and Infrastructure: AWS, GCP, Kubernetes, Terraform, Distributed Systems, High-Throughput Retrieval Systems. Her programming languages are Python, Java, Scala, and Bash.",
-    "url": "",
-    "tags": ["skills", "tech-stack", "languages", "Python", "Java", "Scala", "Kubernetes", "Terraform", "AWS", "GCP", "RAG", "LLMOps", "OpenSearch", "Solr", "Redis", "NVIDIA", "Vertex AI", "BM25", "Learning-to-Rank"]
+    "text": "Rajani's technical expertise includes generative and agentic AI: agent architecture, LangGraph, multi-agent workflows, ReAct, RAG, tool use, context engineering, memory, and conversational AI. Retrieval and ranking: sparse, dense and hybrid retrieval, semantic and vector search, Learning to Rank, bi-encoders, cross-encoder reranking, embeddings, personalization, and multimodal retrieval. Evaluation and LLMOps: agent evaluation, tool correctness, retrieval grounding, Pass@K, precision, recall, F1, ground-truth datasets, regression evaluation, MLflow, and model lifecycle. Platforms and infrastructure: PyTorch, TensorRT, Triton Inference Server, NeMo Agent Toolkit, AWS Bedrock, SageMaker, AWS, GCP, Kubernetes, Terraform, OpenSearch, Elasticsearch, Solr, Redis/RediSearch, Spark, MongoDB, and Snowflake. Programming languages: Python, C++, Java, Scala, and Bash. Model systems are listed separately as applied knowledge, not claims of production delivery of every technique.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["skills", "tech-stack", "languages", "Python", "Java", "Scala", "Kubernetes", "Terraform", "AWS", "GCP", "RAG", "LLMOps", "OpenSearch", "Solr", "Redis", "NVIDIA", "BM25", "Learning-to-Rank", "C++", "LangGraph", "PyTorch", "TensorRT", "Snowflake", "Pass@K"]
   },
   {
     "id": "resume-nvidia-infra-01",
     "source_type": "resume",
     "title": "NVIDIA and ML infrastructure experience",
     "section": "skills",
-    "text": "Rajani has hands on experience with the NVIDIA and ML infrastructure stack: NVIDIA NIM, NVIDIA NeMo, NeMo Retriever, Triton Inference Server, TensorRT-LLM, and cuVS and RAPIDS. She also works with AWS Bedrock, MLflow, and SageMaker for model lifecycle management, and she built multimodal embedding pipelines for images and text on MLflow and SageMaker. Her portfolio and production systems use NVIDIA NIM as the primary model provider for both embeddings and generation.",
-    "url": "",
-    "tags": ["NVIDIA", "NIM", "NeMo", "NeMo Retriever", "Triton", "TensorRT-LLM", "cuVS", "RAPIDS", "SageMaker", "MLflow", "Bedrock", "ML-infrastructure"]
+    "text": "Rajani partnered with ML Infra to build a GPU accelerated neural reranking pipeline on NVIDIA A10G using PyTorch, ONNX, TensorRT FP16, and Triton Inference Server. It reranked approximately 200 candidates using dynamic batching and optimized feature/token pipelines, cutting model inference latency approximately 3.1 times versus PyTorch. Her technical expertise includes NeMo Agent Toolkit, AWS Bedrock, SageMaker, MLflow, Kubernetes, and Terraform. GridWatch uses on-device Nemotron inference on NVIDIA DGX Spark. The portfolio assistant uses NVIDIA-hosted generation with bundled local MiniLM embeddings; retrieval does not call an embedding service.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["NVIDIA", "A10G", "PyTorch", "ONNX", "TensorRT", "FP16", "Triton", "NeMo Agent Toolkit", "SageMaker", "MLflow", "Bedrock", "GPU", "reranking", "DGX Spark", "Nemotron"]
   },
   {
     "id": "talk-opensearchcon-01",
@@ -283,7 +283,7 @@
     "source_type": "courses",
     "title": "Certifications",
     "section": "summary",
-    "text": "My earned certification is AWS GenAI Professional, alongside 40+ DeepLearning.AI courses concentrated in agentic AI, voice, and generative AI. I am currently progressing toward two NVIDIA credentials, NCP-AAI and NCA-AIIO, in agentic AI and AI infrastructure; those are in progress rather than earned. The mix reflects a deliberate focus on agentic AI and the infrastructure to serve it. The full certificate list is on my LinkedIn certifications page.",
+    "text": "Rajani's earned certification is AWS Certified Generative AI Developer: Professional, as listed in her current resume. Her previously documented continuing education includes more than forty DeepLearning.AI courses. NVIDIA NCP-AAI and NCA-AIIO were previously listed as in progress, not earned; the current resume does not list them as completed. The full certificate list is on her LinkedIn certifications page.",
     "url": "https://www.linkedin.com/in/rajanimaski/details/certifications/",
     "tags": ["AWS", "NVIDIA", "DeepLearning.AI", "certifications", "in-progress"]
   },
@@ -328,9 +328,9 @@
     "source_type": "resume",
     "title": "Shutterstock role detail",
     "section": "experience",
-    "text": "At Shutterstock as Staff Software Engineer, AI from May 2022 to the present, I actively contribute to the Conversational AI search experience, which finds images, videos, and music from a natural language brief. I continuously improve the ranking pipeline to retrieve and re-rank results for best candidate match, applying Learning to Rank, bi-encoders, cross-encoders, and related retrieval research techniques. I architected Generative Discovery infrastructure powering RAG style GenAI applications, combining dense vector retrieval, hybrid search, and metadata grounding at 2000+ RPS across hundreds of nodes. I built multimodal embedding pipelines supporting image plus text semantic search, with MLflow and SageMaker for feature generation and model lifecycle management. I built synthetic and automated asset metadata tagging pipelines for images and video, improving search accuracy and retrieval coverage at scale. I drove a 25 percent latency and cost reduction through retrieval architecture optimization while simultaneously improving relevance metrics. I led the Solr to OpenSearch migration, redesigning the retrieval layer for cloud native scale and enabling ML powered ranking pipelines including Learning to Rank.",
-    "url": "",
-    "tags": ["Shutterstock", "Staff Software Engineer", "Generative Discovery", "ranking", "LTR", "bi-encoder", "cross-encoder", "OpenSearch", "multimodal", "embedding", "MLflow", "SageMaker"]
+    "text": "At Shutterstock as Staff Engineer, AI in Product Engineering from May 2022 to the present, Rajani architected and optimized a production retrieval platform serving 2000+ RPS across images, video, and music, reducing latency and infrastructure cost by 25 percent while improving relevance. She architects conversational AI and multimodal discovery using LangGraph multi-agent workflows, and designed an agent evaluation and governance harness. She partnered with ML to productionize multilingual MiniLM search-intent embeddings, and with ML Infra on GPU accelerated neural reranking using NVIDIA A10G, PyTorch, ONNX, TensorRT FP16, and Triton, cutting model inference latency approximately 3.1 times versus PyTorch. She built multimodal classification, tagging, and synthetic metadata pipelines, and led the Solr to OpenSearch migration across more than 400 million assets.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["Shutterstock", "Staff Engineer", "Generative Discovery", "ranking", "LTR", "bi-encoder", "cross-encoder", "OpenSearch", "multimodal", "embedding", "MLflow", "SageMaker", "LangGraph", "A10G", "TensorRT", "Triton", "MiniLM", "agent evaluation"]
   },
   {
     "id": "resume-redis-detail-01",
@@ -376,5 +376,59 @@
     "text": "The portfolio site includes a trajectory based evaluation harness that scores the AI assistant's decision path, not just its final answer. Instead of only checking whether the answer is correct, trajectory evaluation scores every decision the agent makes along the way: which tools it selects, what documents it retrieves, and whether the answer stays faithful to those sources. The harness implements pass^k, a reliability metric introduced in tau-bench by Yao et al. at ICLR 2025, with verifiable predicate scoring in the style of tau-Rec from arXiv 2606.10156. pass@1 measures whether the agent gets it right on a single run. pass@k requires all k runs to pass the same query, and the gap between pass@1 and pass@k exposes nondeterminism in the agent. A run passes only when all gate metrics score 1.0: tool correctness checks that the agent called the right retrieval tools, retrieval grounding checks that it found the specific documents needed, faithfulness checks that every claim is supported by retrieved chunks, and answer constraints checks that expected facts are present and fabrication is absent. Step efficiency and answer quality are informational metrics that do not gate passing. The golden dataset contains diverse query categories including single tool, multi tool, ambiguous, and out of scope questions. Every number displayed on the evaluation page can be reproduced by running the harness locally with npm run eval. The evaluation code is open source in the eval directory of the portfolio repository.",
     "url": "https://github.com/rajanim/rajanimaski_portfolio/tree/main/eval",
     "tags": ["evaluation", "trajectory", "pass-at-k", "tau-bench", "scoring", "harness", "reliability", "gate-metrics", "tool-correctness", "retrieval-grounding", "faithfulness"]
+  },
+  {
+    "id": "resume-multilingual-embeddings-01",
+    "source_type": "resume",
+    "title": "Multilingual search-intent embeddings",
+    "section": "experience",
+    "text": "At Shutterstock, Rajani partnered with ML to productionize multilingual search-intent embeddings by fine-tuning multilingual MiniLM on behavioral query-asset data. The work used hard-negative mining, typo augmentation, rich asset metadata, MLflow evaluation, and GPU accelerated embedding generation for semantic retrieval. This is her employer's embedding training work, distinct from the portfolio's bundled pretrained MiniLM model.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["Shutterstock", "multilingual", "MiniLM", "fine-tuning", "embeddings", "hard-negative mining", "typo augmentation", "MLflow"]
+  },
+  {
+    "id": "resume-gpu-reranking-01",
+    "source_type": "resume",
+    "title": "GPU accelerated neural reranking",
+    "section": "experience",
+    "text": "Rajani partnered with ML Infra at Shutterstock to build a GPU accelerated neural reranking pipeline on NVIDIA A10G using PyTorch, ONNX, TensorRT FP16, and Triton. The pipeline reranked approximately 200 candidates with dynamic batching and optimized feature/token pipelines, cutting model inference latency approximately 3.1 times versus PyTorch. The 3.1 times figure concerns model inference latency, not total end-to-end search latency.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["Shutterstock", "GPU", "A10G", "reranking", "PyTorch", "ONNX", "TensorRT", "FP16", "Triton", "dynamic batching", "3.1x"]
+  },
+  {
+    "id": "resume-agent-evaluation-01",
+    "source_type": "resume",
+    "title": "Agent evaluation and governance harness",
+    "section": "experience",
+    "text": "At Shutterstock, Rajani designed an agent evaluation and governance harness for tool correctness, retrieval grounding, step efficiency, token usage, budget adherence, and regression testing. Her evaluation and LLMOps expertise includes Pass@K, precision, recall, F1, ground-truth datasets, MLflow, and model lifecycle management.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["Shutterstock", "agent evaluation", "governance", "tool correctness", "retrieval grounding", "budget adherence", "regression", "Pass@K"]
+  },
+  {
+    "id": "resume-model-systems-01",
+    "source_type": "resume",
+    "title": "Model systems applied knowledge",
+    "section": "skills",
+    "text": "Rajani's resume lists model systems as applied knowledge: Transformers, LLMs and VLMs, model selection, supervised fine-tuning (SFT), PEFT, LoRA, preference optimization, distillation, quantization, batching, caching, and inference optimization. This is an applied-knowledge skills list; it does not claim that she shipped every listed technique in production. Her explicitly described production work includes partnering with ML on multilingual MiniLM fine-tuning and with ML Infra on TensorRT FP16 neural reranking.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["model systems", "applied knowledge", "SFT", "PEFT", "LoRA", "distillation", "quantization", "Transformers", "LLM", "VLM"]
+  },
+  {
+    "id": "llm-benchmarking-purpose-01",
+    "source_type": "projects",
+    "title": "LLM Inference Benchmarking",
+    "section": "purpose",
+    "text": "Rajani built a Python model benchmarking framework titled LLM Inference Benchmarking: Open Models for Query Intent Classification. It evaluates NVIDIA-hosted open models on query intent and retrieval routing, comparing structured JSON with tool calling across macro-F1, schema adherence, hallucination, p50/p95 latency, tokens, and request efficiency.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["LLM Inference Benchmarking", "Python", "NVIDIA", "query intent", "retrieval routing", "structured JSON", "tool calling", "macro-F1", "p95"]
+  },
+  {
+    "id": "postshutter-purpose-01",
+    "source_type": "projects",
+    "title": "PostShutter AI",
+    "section": "purpose",
+    "text": "PostShutter AI has the tagline You shoot. AI does the rest. Rajani is building an event-photo curation pipeline for quality scoring, near-duplicate clustering, semantic tagging, and highlight-reel generation. The resume describes it as in development, not as a completed deployed product.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["PostShutter AI", "event-photo", "quality scoring", "near-duplicate clustering", "semantic tagging", "highlight-reel", "in development"]
   }
 ]

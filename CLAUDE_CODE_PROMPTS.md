@@ -71,7 +71,7 @@ located" returned "I do not know."
 > (located, based, where, city). Then add the location and skills keywords to the
 > guardrail keyword list and mention location/skills/employment in the
 > `get_resume_section` tool description so routing and the scope gate pick these up.
-> Re-index with `python scripts/index_corpus.py --recreate` and confirm the failing
+> Re-index with `npm run index:corpus` and confirm the failing
 > question now answers correctly.
 
 ## If time compresses

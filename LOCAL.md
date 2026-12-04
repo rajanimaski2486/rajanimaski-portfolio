@@ -1,55 +1,41 @@
-# Local RAG test (no cloud keys)
+# Local retrieval and Vercel development
 
-Runs the whole RAG stack offline: **Docker OpenSearch** for retrieval +
-**Ollama** for embeddings and generation. Config lives in `.env.local`
-(gitignored), which Next.js loads automatically.
-
-## One-time
+The application bundles quantized MiniLM embeddings and an exact nearest-neighbor
+index. No OpenSearch, Docker or local inference daemon is required for retrieval.
 
 ```bash
-# Ollama models
-ollama pull llama3.1:8b        # generation + tool routing
-ollama pull nomic-embed-text   # embeddings (768 dims)
-
-# Python tooling
-python3 -m venv .venv
-.venv/bin/pip install -r scripts/requirements.txt
+npm ci                    # locked install; lifecycle scripts disabled
+npm test                  # includes real local embeddings with network blocked
+npm run dev               # http://localhost:3000
 ```
 
-## Each session
+Set `NIM_API_KEY` or `OPENAI_API_KEY` in `.env.local` for real tool routing and
+streamed answers. Retrieval needs neither key. Old `OPENSEARCH_*` and `EMBEDDING_*`
+variables are unused. Remove old confidence overrides or use `0.2` for MiniLM.
+
+After editing the corpus:
 
 ```bash
-# 1. Start OpenSearch (single node, security off, kNN bundled)
-scripts/dev-opensearch.sh up
-
-# 2. Build the index + load the corpus (uses .env.local config)
-set -a; source .env.local; set +a
-.venv/bin/python scripts/index_corpus.py --recreate
-
-# 3. Run the app (loads .env.local automatically)
-npm run dev                    # http://localhost:3000
-
-# 4. (optional) Run the grounding eval against it
-CHAT_URL=http://localhost:3000/api/chat .venv/bin/python scripts/eval.py
+npm run index:corpus       # local, offline, deterministic vectors
+npm test
 ```
 
-Open the chat pill and ask away, or curl it:
+To verify the production route without remote inference:
 
 ```bash
-curl -N -X POST localhost:3000/api/chat -H 'Content-Type: application/json' \
-  -d '{"question":"How does Reveal differ from Scene Finder?"}'
+# Stop npm run dev before building: both write .next.
+npm run build
+npm run test:chat          # starts a temporary production server and local LLM stub
+npm run test:chat:bundle # repeat using only copied deployment-trace files
 ```
 
-Tear down OpenSearch with `scripts/dev-opensearch.sh down`.
+The stub verifies application wiring, filters, confidence/refusals, citations and
+SSE. It does not establish real-provider answer quality. For live evaluation, use
+an existing Python environment with the evaluation requirements and run
+`CHAT_URL=http://localhost:3000/api/chat python3 -m eval.run_eval --k 1` while
+serving the application with a real inference provider configured.
 
-## Notes / limits of the local models
-
-- `llama3.1:8b` does real tool calling, but is a small model: its rewritten
-  retrieval queries are less precise than the larger NVIDIA NIM models, so recall
-  on a specific chunk (e.g. the dedicated 2000+ RPS resume chunk) can vary. It
-  never fabricates — it grounds in whatever was retrieved or says it does not know.
-- `nomic-embed-text` (768 dims) is a solid local embedder; production uses
-  NVIDIA `nv-embedqa-e5-v5` (1024 dims). Switching providers only needs env-var
-  changes plus a re-index (the kNN dimension is pinned by the index mapping).
-- To point the same app at production providers instead, set NIM/OpenSearch env
-  vars per `.env.example` (and remove or override `.env.local`).
+`npm run model:download` is an explicit network operation for restoring the pinned
+model assets. It checks SHA-256 before writing. Normal builds and queries do not
+fetch models. Keep `models/` and `corpus/local-index.json` committed so Vercel can
+build and serve the application from its deployment files.
