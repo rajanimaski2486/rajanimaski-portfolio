@@ -33,6 +33,9 @@ const ROUTER_SYSTEM =
   "Questions asking whether Rajani knows, has used, or is familiar with a specific technology, tool, " +
   "cloud platform (for example GCP, AWS, Azure), or programming language are about her skills: " +
   "call get_resume_section for those. " +
+  "Questions about Rajani's employer ML implementation work, including multilingual search-intent " +
+  "embeddings, MiniLM fine-tuning, hard-negative mining, GPU reranking with A10G/TensorRT/Triton, " +
+  "and agent evaluation or governance, need get_resume_section: that evidence lives in her resume. " +
   "For comparison questions (e.g. how two projects differ), call the relevant tool(s) " +
   "for BOTH subjects so the answer can be synthesized from real chunks. Do not answer from memory.";
 

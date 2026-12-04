@@ -140,7 +140,7 @@ try {
   }
   assert.deepEqual(providerErrors, []);
   assert.equal(generationCalls, golden.filter((c) => c.category !== "out_of_scope").length);
-  console.log("Production API smoke passed: 13 golden scenarios + weak retrieval + malformed/empty requests; local LLM stub, real local embeddings");
+  console.log(`Production API smoke passed: ${golden.length} golden scenarios + weak retrieval + malformed/empty requests; local LLM stub, real local embeddings`);
   if (isolatedRoot) console.log("Verified in an isolated copy of the deployment file trace, without repository source or untraced dependencies");
 } catch (err) {
   console.error(logs);

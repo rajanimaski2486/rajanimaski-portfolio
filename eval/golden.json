@@ -96,6 +96,17 @@
     ]
   },
   {
+    "query_id": "q-013",
+    "query": "What did Rajani do with multilingual MiniLM search-intent embeddings?",
+    "category": "single_tool",
+    "expected_tools": ["get_resume_section"],
+    "expected_doc_ids": ["resume-multilingual-embeddings-01"],
+    "answer_predicates": [
+      { "type": "contains_any", "values": ["MiniLM"] },
+      { "type": "contains_any", "values": ["hard-negative", "hard negative"] }
+    ]
+  },
+  {
     "query_id": "q-009",
     "query": "What is the capital of France?",
     "category": "out_of_scope",

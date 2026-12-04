@@ -95,3 +95,30 @@ Staging boundary: prior unrelated architecture files remain untouched/unstaged.
 The staged README retains current retrieval documentation and resume instructions
 but references the already tracked historical diagram, leaving the user's
 untracked architecture-reference change in the working tree.
+
+Release validation follow-up:
+Main application commit 8c039c5 was pushed normally and deployed from a clean Git
+archive. Linux build passed (85.4 MiB trace), protected PDF bytes matched, and
+real-provider checks passed GPU reranking, PostShutter development status, and
+applied-knowledge qualifiers. Promoted deployment dpl_9t7F7kFRAKarQh2ceTrijASTccZe.
+Public PDF, legacy redirect, and header checks pass. An additional live question
+about multilingual MiniLM exposed a source-selection gap: router chose only
+search_projects, whose filter excludes the new resume evidence. Extend the router
+and resume tool descriptions to name employer ML implementation topics, add that
+question to the golden regression set, repeat checks, and deploy the correction.
+This is a routing catalog update accompanying the expanded resume, not a retriever
+algorithm change. No new dependencies or provider changes are required.
+
+Routing correction verified locally:
+- Added employer ML topics to router/resume-tool guidance, with no search algorithm
+  or tool schema changes. Added the failed multilingual question to eval/golden.json.
+- `npm test`: 21 tests pass, including new golden retrieval evidence.
+- `npm run build`: compile/lint/types/asset/trace checks pass, 73.2 MiB locally.
+- `npm run test:chat:bundle`: 14 golden scenarios plus sad paths pass.
+- Real NVIDIA-provider production-server checks now route the multilingual question
+  to get_resume_section and cite resume-multilingual-embeddings-01 with hard-negative
+  mining. GPU reranking still returns approximately 200 candidates/3.1x model
+  inference versus PyTorch. PostShutter remains correctly in development.
+- Follow-up release uses a clean archive of the pushed correction; final public
+  PDF, routing and runtime verification are reported in the chat handoff and Vercel
+  logs. Prior nonsense-query refusal edge remains outside this update.
