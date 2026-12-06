@@ -85,6 +85,8 @@ test("updated resume evidence is available through the actual offline retriever"
     ["What does PostShutter AI do for event photos?", "projects", "postshutter-purpose-01"],
     ["How does LLM inference benchmarking compare JSON and tool calling?", "projects", "llm-benchmarking-purpose-01"],
     ["What is GridWatch's 26-tool city dispatch agent?", "projects", "gridwatch-purpose-01"],
+    ["Which embedding models did Rajani compare to guide model selection and rollout?", "resume", "resume-embedding-evaluation-01"],
+    ["What is Rajani's relevance strategy for candidate generation and Learning-to-Rank?", "resume", "resume-embedding-evaluation-01"],
   ]) {
     const rows = await retrieveLocal(query, source, 4);
     assert.ok(rows.some((r) => r.id === id), `missing updated resume evidence: ${id}`);

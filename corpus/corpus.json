@@ -193,7 +193,7 @@
     "source_type": "resume",
     "title": "Agentic and multimodal systems",
     "section": "role",
-    "text": "At Shutterstock since May 2022, Rajani architects conversational AI and multimodal discovery from creative briefs using a LangGraph multi-agent workflow to interpret intent and coordinate retrieval across modalities. She designed an agent evaluation and governance harness for tool correctness, retrieval grounding, step efficiency, token usage, budget adherence, and regression testing. She works on multilingual search-intent embeddings, neural reranking, and multimodal classification, tagging, and synthetic metadata pipelines. This employer workflow uses LangGraph; the portfolio assistant itself uses direct SDK tool routing and local retrieval.",
+    "text": "At Shutterstock since May 2022, Rajani builds conversational AI and multimodal discovery that turns creative briefs into relevant content, using a LangGraph multi-agent workflow to interpret intent and coordinate retrieval. She owns relevance strategy across traditional, conversational, and exploratory search, including candidate generation, Learning-to-Rank tuning, and ranking feature improvements. She develops and refines evaluation frameworks for embeddings and AI agents, comparing SigLIP, multilingual MiniLM, and Titan to guide model selection and rollout, and assessing agent tool correctness, retrieval grounding, and efficiency. She collaborates with ML and infrastructure teams to bring multilingual search embeddings and GPU accelerated reranking into production. This employer workflow uses LangGraph; the portfolio assistant itself uses direct SDK tool routing and local retrieval.",
     "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
     "tags": ["agentic", "multimodal", "generative", "RAG", "Shutterstock"]
   },
@@ -211,7 +211,7 @@
     "source_type": "resume",
     "title": "Current title and employer",
     "section": "role",
-    "text": "Rajani's current employer title is Staff Engineer, AI in Product Engineering at Shutterstock, from May 2022 to the present, based in New York. Her professional resume headline is Principal AI Architect, Multimodal Retrieval and Agentic Discovery; that positioning is distinct from her employer title. Her current work includes a production retrieval platform serving 2000+ RPS across images, video, and music, conversational AI using LangGraph multi-agent workflows, multilingual search-intent embeddings, GPU accelerated reranking, and agent evaluation and governance.",
+    "text": "Rajani's current employer title is Staff Engineer, AI in Product Engineering at Shutterstock, from May 2022 to the present, based in New York. Her professional resume headline is Principal AI Architect, Multimodal Retrieval and Agentic Discovery; that positioning is distinct from her employer title. She architects a retrieval platform supporting more than 400 million assets and serving 2000+ requests per second across images, video, and music. Her current work includes conversational AI using LangGraph multi-agent workflows, relevance strategy, candidate generation, Learning-to-Rank tuning, multilingual search embeddings, GPU accelerated reranking, and embedding and agent evaluation frameworks comparing SigLIP, multilingual MiniLM, and Titan.",
     "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
     "tags": ["current-title", "Staff Engineer", "Shutterstock", "current-role", "job-title", "employer"]
   },
@@ -328,7 +328,7 @@
     "source_type": "resume",
     "title": "Shutterstock role detail",
     "section": "experience",
-    "text": "At Shutterstock as Staff Engineer, AI in Product Engineering from May 2022 to the present, Rajani architected and optimized a production retrieval platform serving 2000+ RPS across images, video, and music, reducing latency and infrastructure cost by 25 percent while improving relevance. She architects conversational AI and multimodal discovery using LangGraph multi-agent workflows, and designed an agent evaluation and governance harness. She partnered with ML to productionize multilingual MiniLM search-intent embeddings, and with ML Infra on GPU accelerated neural reranking using NVIDIA A10G, PyTorch, ONNX, TensorRT FP16, and Triton, cutting model inference latency approximately 3.1 times versus PyTorch. She built multimodal classification, tagging, and synthetic metadata pipelines, and led the Solr to OpenSearch migration across more than 400 million assets.",
+    "text": "At Shutterstock as Staff Engineer, AI in Product Engineering from May 2022 to the present, Rajani architects a retrieval platform across images, video, and music, supporting more than 400 million assets and serving 2000+ requests per second. She builds conversational AI and multimodal discovery from creative briefs using a LangGraph multi-agent workflow to interpret intent and coordinate retrieval. She owns relevance strategy across traditional, conversational, and exploratory search, including candidate generation, Learning-to-Rank tuning, and ranking feature improvements. She develops and refines evaluation frameworks for embeddings and AI agents, comparing SigLIP, multilingual MiniLM, and Titan models to guide model selection and rollout, and assessing agent tool correctness, retrieval grounding, and efficiency. She collaborated with ML and infrastructure teams to bring multilingual search embeddings and GPU accelerated reranking into production, reducing model inference latency approximately 3.1 times. She led the Solr to OpenSearch migration and platform optimization, reducing latency and infrastructure cost by 25 percent while improving search relevance at scale.",
     "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
     "tags": ["Shutterstock", "Staff Engineer", "Generative Discovery", "ranking", "LTR", "bi-encoder", "cross-encoder", "OpenSearch", "multimodal", "embedding", "MLflow", "SageMaker", "LangGraph", "A10G", "TensorRT", "Triton", "MiniLM", "agent evaluation"]
   },
@@ -430,5 +430,14 @@
     "text": "PostShutter AI has the tagline You shoot. AI does the rest. Rajani is building an event-photo curation pipeline for quality scoring, near-duplicate clustering, semantic tagging, and highlight-reel generation. The resume describes it as in development, not as a completed deployed product.",
     "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
     "tags": ["PostShutter AI", "event-photo", "quality scoring", "near-duplicate clustering", "semantic tagging", "highlight-reel", "in development"]
+  },
+  {
+    "id": "resume-embedding-evaluation-01",
+    "source_type": "resume",
+    "title": "Embedding model evaluation and rollout",
+    "section": "experience",
+    "text": "At Shutterstock, Rajani develops and refines evaluation frameworks for embeddings and AI agents. She compares SigLIP, multilingual MiniLM, and Titan models to guide model selection and rollout, and assesses agent tool correctness, retrieval grounding, and efficiency. She owns relevance strategy across traditional, conversational, and exploratory search, including candidate generation, Learning-to-Rank tuning, and ranking feature improvements. The resume describes model comparison for selection and rollout; it does not claim that every compared model was deployed.",
+    "url": "/Rajani_Maski_AI_Search_Retrieval_Resume.pdf",
+    "tags": ["Shutterstock", "embedding evaluation", "SigLIP", "multilingual MiniLM", "Titan", "model selection", "rollout", "relevance strategy", "candidate generation", "Learning-to-Rank"]
   }
 ]

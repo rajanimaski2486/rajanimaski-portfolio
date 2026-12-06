@@ -107,6 +107,18 @@
     ]
   },
   {
+    "query_id": "q-014",
+    "query": "Which embedding models did Rajani compare to guide model selection and rollout?",
+    "category": "single_tool",
+    "expected_tools": ["get_resume_section"],
+    "expected_doc_ids": ["resume-embedding-evaluation-01"],
+    "answer_predicates": [
+      { "type": "contains_any", "values": ["SigLIP"] },
+      { "type": "contains_any", "values": ["MiniLM"] },
+      { "type": "contains_any", "values": ["Titan"] }
+    ]
+  },
+  {
     "query_id": "q-009",
     "query": "What is the capital of France?",
     "category": "out_of_scope",
