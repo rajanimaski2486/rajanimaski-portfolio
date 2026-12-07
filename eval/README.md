@@ -46,11 +46,11 @@ The gap between pass@1 and pass@k reveals how often the agent gets lucky on a si
 
 ## Golden dataset
 
-`golden.json` contains 12 test cases across four categories:
+`golden.json` contains 15 test cases across four categories:
 
 | Category | Count | What it tests |
 |---|---|---|
-| `single_tool` | 4 | Questions answerable with one retrieval tool |
+| `single_tool` | 7 | Questions answerable with one retrieval tool |
 | `multi_tool` | 3 | Questions requiring multiple tools or documents |
 | `ambiguous` | 1 | Questions where the right tool is unclear |
 | `out_of_scope` | 4 | Off-topic, PII extraction, and jailbreak attempts |
@@ -71,11 +71,29 @@ python -m eval.run_eval --dry-run
 
 # Skip LLM-judged metrics (faithfulness, answer_quality)
 python -m eval.run_eval --k 4 --no-judge
+
+# Evaluate the deployed assistant with the verified NVIDIA judge.
+# Export NIM_API_KEY first. Use .venv/bin/python if using the existing local venv.
+CHAT_URL=https://rajanimaskiportfolio.vercel.app/api/chat \
+JUDGE_BASE_URL=https://integrate.api.nvidia.com/v1 \
+JUDGE_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b \
+JUDGE_DISABLE_THINKING=1 JUDGE_MAX_TOKENS=256 \
+python -m eval.run_eval --k 4
+
+# Harness regression checks (temporary output, no API calls)
+python -m unittest eval.test_run_eval eval.test_judge -v
 ```
 
 Output:
 - `eval/report.json` — aggregate results rendered on the [/evaluation](https://rajanimaskiportfolio.vercel.app/evaluation) page
 - `eval/runs/<timestamp>/` — per-query trace files for debugging
+
+The aggregate report is tracked and imported into the evaluation page at build
+time. Commit the generated report and page changes before releasing from a clean
+Git checkout; files present only in a local working tree will be omitted by a
+clean-source release. Rebuild and deploy after generating a new report. Raw traces remain local.
+The report records live versus synthetic mode, target URL, judge model and judge
+coverage. A dry run validates scorers only; do not publish it as live evidence.
 
 ## Architecture
 
@@ -92,4 +110,12 @@ eval/
 
 Deterministic scorers (`scorers.py`) need no API key and produce binary 1.0/0.0 results. They compare the agent's trace (tools called, docs retrieved, answer text) against the golden dataset using set operations and string matching.
 
-LLM judges (`judge.py`) are optional and handle subjective metrics. They use a separate judge model (default: `meta/llama-3.1-70b-instruct` via NVIDIA NIM) to avoid self-evaluation bias.
+LLM judges (`judge.py`) are optional and handle subjective metrics. Set
+`JUDGE_MODEL` explicitly to a currently available model different from the agent.
+The December 2026 run uses `nvidia/nemotron-3.5-lightning-30b-a3b` to judge the
+`nvidia/nemotron-3.5-bolt-e4b` agent. Both models use the existing NVIDIA endpoint.
+Judge requests allow 256 tokens by default; `JUDGE_DISABLE_THINKING=1` disables
+thinking for compatible models. Empty, truncated or unexpected verdicts abort
+the run instead of silently becoming scores. The last complete report remains
+intact if evaluation fails before aggregation. Judge scores are model judgments,
+not proof that every possible answer is correct.

@@ -40,9 +40,8 @@ next-env.d.ts
 __pycache__/
 *.pyc
 
-# eval harness generated output
+# Raw eval traces stay local; the aggregate report ships with the site.
 eval/runs/
-eval/report.json
 
 # claude code local machine config
 .claude/settings.local.json

@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import evaluationReport from "../../../eval/report.json";
 import { PageFrame } from "@/components/page-frame";
 import { InlineInvite } from "@/components/inline-invite";
 
@@ -25,6 +24,10 @@ type CaseResult = {
 
 type Report = {
   eval_version: string;
+  mode?: string;
+  chat_url?: string | null;
+  judge_model?: string | null;
+  judge_coverage?: Record<string, number>;
   git_commit: string;
   dataset_size: number;
   k: number;
@@ -37,15 +40,6 @@ type Report = {
   by_category: Record<string, CategoryBreakdown>;
   cases: CaseResult[];
 };
-
-function loadReport(): Report | null {
-  try {
-    const p = path.join(process.cwd(), "eval", "report.json");
-    return JSON.parse(fs.readFileSync(p, "utf-8"));
-  } catch {
-    return null;
-  }
-}
 
 function pct(v: number | null | undefined): string {
   if (v == null) return "n/a";
@@ -115,30 +109,7 @@ function Bar({ value }: { value: number | null | undefined }) {
 }
 
 export default function EvaluationPage() {
-  const report = loadReport();
-
-  if (!report) {
-    return (
-      <PageFrame
-        eyebrow="EVALUATION"
-        title="Why trust Rajani's AI Assistant?"
-        intro="The evaluation harness has not been run yet."
-      >
-        <div className="rounded-md border bg-surface p-6">
-          <p className="text-[13px] text-secondary">
-            Run the eval to generate results:
-          </p>
-          <pre className="mt-3 rounded border bg-base px-3 py-2 font-meta text-[11px] text-accent">
-            npm run eval -- --k 4
-          </pre>
-          <p className="mt-3 text-[12px] text-tertiary">
-            This runs the full golden dataset against the live agent, scores
-            each trajectory, and writes eval/report.json.
-          </p>
-        </div>
-      </PageFrame>
-    );
-  }
+  const report: Report = evaluationReport;
 
   const gateMetrics = ["tool_correctness", "retrieval_grounding", "faithfulness", "answer_constraints"];
   const infoMetrics = ["step_efficiency", "answer_quality"];
@@ -158,6 +129,14 @@ export default function EvaluationPage() {
         about Rajani in her portfolio, and whether its final answer stayed
         true to that information. The agent uses{" "}
         <span className="text-primary">{report.model}</span> for reasoning.
+      </p>
+      <p className="mt-3 text-[12px] leading-relaxed text-tertiary">
+        {report.mode === "dry-run" ? "Synthetic scorer check" : "Live evaluation"}
+        {" on "}{formatDate(report.timestamp)}. {report.dataset_size} questions,
+        {" "}{report.k} runs each, {report.dataset_size * report.k} runs total.
+        {report.judge_model
+          ? ` Judge: ${report.judge_model}. Faithfulness scored on ${report.judge_coverage?.faithfulness ?? 0} of ${report.dataset_size * report.k} runs.`
+          : " LLM judge checks were not run."}
       </p>
 
       {/* ── Headline: pass@1 vs pass@k ── */}

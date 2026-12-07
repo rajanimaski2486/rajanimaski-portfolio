@@ -228,6 +228,16 @@ def run_eval(dataset_path: str, k: int, use_judge: bool, dry_run: bool) -> dict:
 
     report = {
         "eval_version": "1.0",
+        "mode": "dry-run" if dry_run else "live",
+        "chat_url": None if dry_run else CHAT_URL,
+        "judge_model": (
+            os.environ.get("JUDGE_MODEL") or os.environ.get("NIM_MODEL")
+            or "meta/llama-3.1-70b-instruct"
+        ) if use_judge and not dry_run else None,
+        "judge_coverage": {
+            m: sum(m in s for s in flat)
+            for m in ("faithfulness", "answer_quality")
+        },
         "git_commit": _git_commit(),
         "dataset_size": len(golden),
         "k": k,

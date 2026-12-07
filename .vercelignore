@@ -5,6 +5,5 @@ scripts/.env*
 .claude/
 *.tsbuildinfo
 
-# Generated local evaluation output is not part of the application.
+# Raw evaluation traces stay local; the aggregate report ships with the site.
 eval/runs/
-eval/report.json

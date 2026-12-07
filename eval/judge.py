@@ -40,7 +40,21 @@ def _get_judge():
     )
     if not api_key:
         return None, None
-    return OpenAI(base_url=base_url, api_key=api_key), model
+    return OpenAI(base_url=base_url, api_key=api_key, timeout=30, max_retries=1), model
+
+
+def _completion_options() -> dict:
+    options = {"max_tokens": int(os.environ.get("JUDGE_MAX_TOKENS", "256"))}
+    if os.environ.get("JUDGE_DISABLE_THINKING") == "1":
+        options["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+    return options
+
+
+def _score_verdict(content: str | None, positive: str, negative: str) -> float:
+    verdict = (content or "").strip().upper()
+    if verdict not in {positive, negative}:
+        raise ValueError(f"Invalid judge verdict: {verdict!r}")
+    return 1.0 if verdict == positive else 0.0
 
 
 def answer_quality(trace: dict, golden: dict) -> float | None:
@@ -54,7 +68,7 @@ def answer_quality(trace: dict, golden: dict) -> float | None:
     if client is None:
         return None
     res = client.chat.completions.create(
-        model=model, temperature=0, max_tokens=4,
+        model=model, temperature=0, **_completion_options(),
         messages=[
             {
                 "role": "system",
@@ -67,8 +81,7 @@ def answer_quality(trace: dict, golden: dict) -> float | None:
             {"role": "user", "content": f"QUESTION: {golden['query']}\n\nANSWER: {answer}"},
         ],
     )
-    verdict = (res.choices[0].message.content or "").strip().upper()
-    return 1.0 if "GOOD" in verdict else 0.0
+    return _score_verdict(res.choices[0].message.content, "GOOD", "BAD")
 
 
 def faithfulness(trace: dict, golden: dict) -> float | None:
@@ -96,7 +109,7 @@ def faithfulness(trace: dict, golden: dict) -> float | None:
     if not context:
         return 0.0
     res = client.chat.completions.create(
-        model=model, temperature=0, max_tokens=4,
+        model=model, temperature=0, **_completion_options(),
         messages=[
             {
                 "role": "system",
@@ -116,5 +129,4 @@ def faithfulness(trace: dict, golden: dict) -> float | None:
             },
         ],
     )
-    verdict = (res.choices[0].message.content or "").strip().upper()
-    return 1.0 if "GROUNDED" in verdict else 0.0
+    return _score_verdict(res.choices[0].message.content, "GROUNDED", "UNSUPPORTED")
