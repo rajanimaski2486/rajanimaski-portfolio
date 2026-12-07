@@ -72,3 +72,42 @@ includes the report, model and index among 101 source files and excludes secrets
 raw traces, dependency files and local build output. Staged diff is exactly the
 11 scoped evaluation files; hashes confirm unrelated README/architecture content
 is unchanged. Production release and final verification remain next.
+
+## Release completion
+
+The scoped fix and report are committed and pushed to `origin/main` as
+`b980c2ace5437bb549ecf5947b618c6fb2ec345e`. `git ls-remote origin refs/heads/main`
+confirmed that remote revision before release. `eval/report.json` is now tracked,
+and the page's static import is present in Git. Unrelated working-tree edits
+remain unchanged and outside the commit/release.
+
+Created the release with `git archive HEAD`, with only the linked Vercel project
+identity added locally. `vercel deploy --prod --skip-domain --yes --logs` built
+that exact committed source with commit metadata; hosted compilation, lint/types,
+49-chunk index validation, static pages and 85.4 MiB Linux function trace passed.
+READY deployment: `dpl_Csd9HbV5z4h8t7sgnSgc1FR626US`.
+
+Staged `vercel curl` checks passed for the evaluation page (all 15 questions,
+60-run coverage and actual pass rates), the current resume SHA-256, and real chat
+about the three embedding models with the expected citation and final SSE event.
+`vercel promote URL --yes` then promoted the verified artifact.
+
+Unauthenticated public HTTP checks passed after promotion:
+- `/evaluation`: HTTP 200, all current cases, both model names, 60-run judge
+  coverage and rounded 93% pass rates; missing-report state absent.
+- Current resume: SHA-256 remains
+  `22716283cada55f9e9b6c44c8f40dd9a688f68def4ce32417ebaef4ad3f28efa`.
+- `/api/chat`: fixed out-of-scope refusal without answer/error tokens.
+- `vercel inspect` confirms the public alias points to the checked READY deployment.
+- Reloaded the existing in-app browser tab and verified the new 15-case report.
+
+`git diff --check` passes. The final documentation-only commit records this
+verification; deployed runtime and report are unchanged by that documentation.
+
+Remaining uncertainty: the report covers a finite 15-question sample, with model
+judgments for subjective checks. q-007 still misses an expected retrieval document;
+that failure is displayed without score tuning. No dependency/provider changes or
+assistant changes were made.
+
+Status: complete. Report restored publicly and persisted in GitHub for future
+clean-source releases.
